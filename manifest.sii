@@ -1,0 +1,11 @@
+SiiNunit
+{
+mod_package : .package_data {
+	package_version: "1.0"
+	display_name: "Antigravity Extreme Engines (100-30,000 HP)"
+	author: "jpscalero"
+	category[]: "engine"
+	icon: "mod_icon.png"
+	description_file: "description.txt"
+}
+}

@@ -1,0 +1,29 @@
+SiiNunit
+{
+accessory_engine_data : eng_3950.daf.xf_electric.engine
+{
+	name: "MegaPower 3950 HP"
+	price: 2
+	unlock: 0
+	info[]: "3950 @@hp@@ (18960 @@nm@@)"
+	icon: "engine_01"
+
+	torque: 18960
+	volume: 16.0
+
+	# Custom torque curve to handle extreme power
+	torque_curve[]: (300, 0)
+	torque_curve[]: (440, 0.1)
+	torque_curve[]: (1000, 1)
+	torque_curve[]: (1500, 1)
+	torque_curve[]: (2100, 0.7)
+	torque_curve[]: (2500, 0)
+
+	rpm_idle: 650
+	rpm_limit: 2500
+	rpm_range_power: (1000, 1500)
+	rpm_range_engine_brake: (1500, 2500)
+	engine_brake: 2.0
+	resistance_torque: 250
+}
+}
