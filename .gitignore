@@ -1,0 +1,12 @@
+# ETS2 Mod Files
+*.scs
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS Files
+.DS_Store
+Thumbs.db
