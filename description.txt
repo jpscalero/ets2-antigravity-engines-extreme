@@ -1,23 +1,27 @@
 [ENGLISH]
-Antigravity Extreme Engines v1.0
-Professional High-Performance Engine Suite for ETS2 v1.58+
+Antigravity Extreme Engines v1.1
+Professional High-Performance Engine Suite for ETS2 and ATS v1.58+
 
 Features:
 - 599 custom engines ranging from 100 HP to 30,000 HP.
 - Optimized torque curves for maximum stability and performance.
-- Compatible with all native ETS2 trucks.
+- Compatible with all native ETS2 and ATS trucks.
+- Engine sounds use the truck's original sound set.
 - Precise internal naming for mod conflict avoidance.
+- Separate packages for ETS2 and ATS.
 
 Developed by jpscalero.
 
 [SPANISH]
-Antigravity Extreme Engines v1.0
-Suite de Motores Profesionales de Alto Rendimiento para ETS2 v1.58+
+Antigravity Extreme Engines v1.1
+Suite de Motores Profesionales de Alto Rendimiento para ETS2 y ATS v1.58+
 
-Características:
+Caracteristicas:
 - 599 motores personalizados desde 100 HP hasta 30,000 HP.
-- Curvas de par motor optimizadas para máxima estabilidad y rendimiento.
-- Compatible con todos los camiones nativos de ETS2.
+- Curvas de par motor optimizadas para maxima estabilidad y rendimiento.
+- Compatible con todos los camiones nativos de ETS2 y ATS.
+- Los motores usan el sonido original de cada camion.
 - Nomenclatura interna precisa para evitar conflictos con otros mods.
+- Paquetes separados para ETS2 y ATS.
 
 Desarrollado por jpscalero.

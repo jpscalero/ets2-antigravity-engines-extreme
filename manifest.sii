@@ -1,8 +1,8 @@
 SiiNunit
 {
 mod_package : .package_data {
-	package_version: "1.0"
-	display_name: "Antigravity Extreme Engines (100-30,000 HP)"
+	package_version: "1.1"
+	display_name: "Antigravity Extreme Engines (ETS2 & ATS, 100-30,000 HP)"
 	author: "jpscalero"
 	category[]: "engine"
 	icon: "mod_icon.png"

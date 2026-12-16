@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/checkout@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
@@ -23,6 +23,8 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: Antigravity_Extreme_Engines_v1.0.scs
+          files: |
+            Antigravity_Extreme_Engines_ETS2_v1.1.scs
+            Antigravity_Extreme_Engines_ATS_v1.1.scs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
