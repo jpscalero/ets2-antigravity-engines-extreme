@@ -2,73 +2,213 @@
 
 ![Banner](banner.png)
 
-## 🌐 Overview / Visión General
-Professional high-performance engine suite for **Euro Truck Simulator 2** and **American Truck Simulator** (v1.58+). The mod adds 599 engines per truck, ranging from 100 HP to 30,000 HP.
+[![Release](https://img.shields.io/github/v/release/jpscalero/ets2-antigravity-engines-extreme?sort=semver)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/releases)
+[![CI](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml/badge.svg)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+
+High-performance engine suite for **Euro Truck Simulator 2** and **American Truck Simulator** (v1.58+). It adds 599 engines per truck, from 100 HP to 30,000 HP in 50 HP steps.
 
 ---
 
-### 🇬🇧 English Description
+## 📦 Packages
 
-#### ✨ Features
-- **Massive Catalog**: 599 unique engine configurations per truck.
-- **Extreme Power Range**: From 100 HP to 30,000 HP in 50 HP increments.
-- **Stability Protocol**: Custom torque curves (`torque_curve`) to prevent physics glitches and truck instability at extreme power levels.
-- **ETS2 Support**: 26 native ETS2 trucks.
-- **ATS Support**: 19 native ATS trucks.
-- **Original Sounds**: Every engine uses the truck's original sound set (`sound.sui`).
-- **Premium Branding**: Custom high-definition assets and professional internal naming convention.
+| Game | Package | Trucks | Engines | Install folder |
+| --- | --- | ---: | ---: | --- |
+| Euro Truck Simulator 2 | `Antigravity_Extreme_Engines_ETS2_v1.1.scs` | 26 | 15,574 | `Documents/Euro Truck Simulator 2/mod` |
+| American Truck Simulator | `Antigravity_Extreme_Engines_ATS_v1.1.scs` | 19 | 11,381 | `Documents/American Truck Simulator/mod` |
 
-#### 🛠 Technical Specifications
-- **Base Torque**: 4.8 Nm per HP.
-- **RPM Management**: Idle 650 RPM, limit 2500 RPM.
-- **Price**: 2 (all engines).
-- **Automation Ready**: Includes Python scripts for regeneration and automated packing.
-
-#### 📥 Installation
-1. Download the SCS package for your game from the releases (or build it with `python scripts/packer.py`).
-2. Place it in the mod folder of your game:
-   - ETS2: `Documents/Euro Truck Simulator 2/mod`
-   - ATS: `Documents/American Truck Simulator/mod`
-3. Activate it in the Mod Manager.
+Download the packages from the [latest release](https://github.com/jpscalero/ets2-antigravity-engines-extreme/releases) or build them with the scripts.
 
 ---
 
-### 🇪🇸 Descripción en Español
+## ✨ Features
 
-#### ✨ Características
-- **Catálogo Masivo**: 599 configuraciones de motores por camión.
-- **Rango de Potencia Extremo**: Desde 100 HP hasta 30,000 HP en incrementos de 50 HP.
-- **Protocolo de Estabilidad**: Curvas de par motor (`torque_curve`) personalizadas para evitar fallos físicos e inestabilidad a niveles de potencia extremos.
-- **Soporte ETS2**: 26 camiones nativos de ETS2.
-- **Soporte ATS**: 19 camiones nativos de ATS.
-- **Sonidos Originales**: Cada motor usa el sonido original del camión (`sound.sui`).
-- **Marca Premium**: Activos de alta definición y nomenclatura interna profesional.
+- **Massive catalog:** 599 engines (100 HP to 30,000 HP, step 50 HP) for every supported truck.
+- **Stable torque curve:** custom `torque_curve` that limits power at very low RPM to reduce launch jumps and wheel spin.
+- **Correct internal names:** every engine accessory uses the real internal truck name (`eng_<hp>.<truck>.engine`).
+- **Original sounds:** every engine includes the truck's own `sound.sui`.
+- **Two games, two packages:** ETS2 and ATS use separate source folders and `.scs` files.
+- **Automated quality checks:** shared spec, generator, packer, validator, unit tests and GitHub Actions CI.
 
-#### 🛠 Especificaciones Técnicas
-- **Par Motor Base**: 4.8 Nm por cada HP.
-- **Gestión de RPM**: Ralentí 650 RPM, límite 2500 RPM.
-- **Precio**: 2 (todos los motores).
-- **Listo para Automatización**: Incluye scripts Python para regeneración y empaquetado.
+### Technical summary
 
-#### 📥 Instalación
-1. Descarga el paquete SCS de tu juego desde los lanzamientos (o créalo con `python scripts/packer.py`).
-2. Colócalo en la carpeta de mods de tu juego:
-   - ETS2: `Documentos/Euro Truck Simulator 2/mod`
-   - ATS: `Documentos/American Truck Simulator/mod`
-3. Actívalo en el Gestor de Mods.
+| Parameter | Value |
+| --- | --- |
+| Power range | 100 HP – 30,000 HP |
+| Power step | 50 HP |
+| Torque | 4.8 Nm per HP (30,000 HP = 144,000 Nm) |
+| Idle / limit RPM | 650 / 2500 RPM |
+| Price | 2 |
+| Icon | `engine_01` |
+| Engine template | `scripts/mod_spec.py` |
 
 ---
 
-## 📂 Repository Structure
-- `/mod_files`: Raw source files for ETS2 (SCS structure).
-- `/mod_files_ats`: Raw source files for ATS (SCS structure).
-- `/scripts/generator.py`: Regenerates the engine files for both games.
-- `/scripts/packer.py`: Builds the ETS2 and ATS `.scs` packages.
-- `manifest.sii`: Mod configuration.
-- `description.txt`: In-game description.
+## 🚛 Supported trucks
+
+### Euro Truck Simulator 2 (26)
+
+| Brand | Truck | Internal folder |
+| --- | --- | --- |
+| DAF | DAF 2021 | `daf.2021` |
+| DAF | DAF XD | `daf.xd` |
+| DAF | DAF XF 105 | `daf.xf` |
+| DAF | DAF XF Electric | `daf.xf_electric` |
+| DAF | DAF XF Euro 6 | `daf.xf_euro6` |
+| Iveco | Stralis Hi-Way | `iveco.hiway` |
+| Iveco | Stralis | `iveco.stralis` |
+| Iveco | S-Way | `iveco.sway` |
+| MAN | TGX | `man.tgx` |
+| MAN | TGX 2020 | `man.tgx_2020` |
+| MAN | TGX Euro 6 | `man.tgx_euro6` |
+| Mercedes-Benz | Actros | `mercedes.actros` |
+| Mercedes-Benz | New Actros | `mercedes.actros2014` |
+| Renault | E-Tech T | `renault.etech_t` |
+| Renault | Magnum | `renault.magnum` |
+| Renault | Premium | `renault.premium` |
+| Renault | T | `renault.t` |
+| Scania | R | `scania.r` |
+| Scania | R 2016 | `scania.r_2016` |
+| Scania | S 2016 | `scania.s_2016` |
+| Scania | S 2024e | `scania.s_2024e` |
+| Scania | Streamline | `scania.streamline` |
+| Volvo | FH16 (2009) | `volvo.fh16` |
+| Volvo | FH16 2012 | `volvo.fh16_2012` |
+| Volvo | FH 2021 | `volvo.fh_2021` |
+| Volvo | FH 2024 | `volvo.fh_2024` |
+
+### American Truck Simulator (19)
+
+| Brand | Truck | Internal folder |
+| --- | --- | --- |
+| Freightliner | Cascadia 2019 | `freightliner.cascadia2019` |
+| Freightliner | Cascadia 2024 | `freightliner.cascadia2024` |
+| International | 9900i | `intnational.9900i` |
+| International | LoneStar | `intnational.lonestar` |
+| International | LT | `intnational.lt` |
+| Kenworth | T680 | `kenworth.t680` |
+| Kenworth | T680 2022 | `kenworth.t680_2022` |
+| Kenworth | W900 | `kenworth.w900` |
+| Mack | Anthem | `mack.anthem` |
+| Mack | Pinnacle | `mack.pinnacle` |
+| Peterbilt | 389 | `peterbilt.389` |
+| Peterbilt | 579 | `peterbilt.579` |
+| Volvo | VNL | `volvo.vnl` |
+| Volvo | VNL 2018 | `volvo.vnl2018` |
+| Volvo | VNL 2025 | `volvo.vnl2025` |
+| Volvo | VNR Electric | `volvo.vnr_e` |
+| Western Star | 49X | `westernstar.49x` |
+| Western Star | 5700XE | `westernstar.5700xe` |
+| Western Star | 57X | `westernstar.57x` |
+
+See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for the full table with engine folders and notes.
+
+---
+
+## 📥 Installation
+
+1. Download the `.scs` file for your game from the [Releases](https://github.com/jpscalero/ets2-antigravity-engines-extreme/releases) page.
+2. Copy it to the `mod` folder of your game:
+   - **ETS2:** `Documents/Euro Truck Simulator 2/mod`
+   - **ATS:** `Documents/American Truck Simulator/mod`
+3. Start the game and open **Mod Manager**.
+4. Activate the mod and confirm the changes.
+5. Buy or upgrade a truck and select any **MegaPower** engine in the engine list.
+
+More details and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
+
+---
+
+## 🛠 Build, test and validate
+
+No external Python packages are needed. Python 3.9 or newer is enough.
+
+```bash
+# 1. Rebuild all engine .sii files for ETS2 and ATS
+python scripts/generator.py
+
+# 2. Run the unit tests
+python -m unittest discover -s tests -v
+
+# 3. Validate sources (manifest, trucks, 26,955 engine files)
+python scripts/validate.py
+
+# 4. Build both .scs packages
+python scripts/packer.py
+
+# 5. Validate the built packages
+python scripts/validate.py --packages
+```
+
+Useful options:
+
+| Command | Purpose |
+| --- | --- |
+| `python scripts/generator.py --game ets2` | Rebuild only ETS2 files |
+| `python scripts/generator.py --game ats` | Rebuild only ATS files |
+| `python scripts/packer.py --output-dir dist` | Write the `.scs` files into `dist/` |
+| `python scripts/validate.py --game ats --packages` | Validate only ATS sources and package |
+
+More details: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+---
+
+## 📂 Repository structure
+
+```text
+.
+├── .github/
+│   ├── ISSUE_TEMPLATE/          # Bug report and feature request forms
+│   ├── workflows/ci.yml         # Tests, generator check and validation
+│   ├── workflows/release.yml    # Builds and publishes both .scs on tags
+│   ├── dependabot.yml           # Weekly GitHub Actions updates
+│   └── pull_request_template.md
+├── docs/
+│   ├── COMPATIBILITY.md         # Supported trucks per game
+│   ├── DEVELOPMENT.md           # Build, test and release workflow
+│   ├── INSTALL.md               # Installation guide and troubleshooting
+│   └── WIKI.md                  # Technical notes (physics and torque curve)
+├── mod_files/                   # ETS2 source: def/vehicle/truck/<truck>/engine/*.sii
+├── mod_files_ats/               # ATS source: def/vehicle/truck/<truck>/engine/*.sii
+├── scripts/
+│   ├── mod_spec.py              # Single source of truth: trucks, range, template
+│   ├── generator.py             # Writes the engine files
+│   ├── packer.py                # Builds the .scs packages
+│   └── validate.py              # Checks manifest, sources and packages
+├── tests/
+│   └── test_mod.py              # Unit tests (standard library unittest)
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── SECURITY.md
+├── manifest.sii                 # Package version and metadata
+├── description.txt              # In-game description (EN/ES)
+└── mod_icon.png
+```
+
+---
+
+## 🇪🇸 Resumen en español
+
+Sistema de motores extremos para **Euro Truck Simulator 2** y **American Truck Simulator** (v1.58+). Añade 599 motores por camión, de 100 HP a 30.000 HP en pasos de 50 HP. Hay un paquete `.scs` para cada juego. El proyecto incluye generador, empaquetador, validador, pruebas unitarias, integración continua y documentación. Instalación y solución de problemas en [docs/INSTALL.md](docs/INSTALL.md).
+
+---
+
+## 📚 Documentation
+
+- [Installation guide](docs/INSTALL.md)
+- [Compatibility list](docs/COMPATIBILITY.md)
+- [Development and release workflow](docs/DEVELOPMENT.md)
+- [Technical wiki](docs/WIKI.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 
 ## ⚖ License
-This project is licensed under the **MIT License**. Feel free to use, modify, and distribute, provided you give credit to the original author.
 
----
-**Developed with precision by [jpscalero](https://github.com/jpscalero)**
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE).
+
+Developed by [jpscalero](https://github.com/jpscalero).

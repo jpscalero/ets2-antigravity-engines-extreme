@@ -1,4 +1,4 @@
-# ETS2 Mod Files
+# ETS2 / ATS Mod Files
 *.scs
 *.zip
 
@@ -6,7 +6,16 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
 
 # OS Files
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log

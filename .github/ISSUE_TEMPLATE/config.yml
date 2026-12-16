@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation guide
+    url: https://github.com/jpscalero/ets2-antigravity-engines-extreme/blob/master/docs/INSTALL.md
+    about: Check the installation steps and troubleshooting section first.
+  - name: Compatibility list
+    url: https://github.com/jpscalero/ets2-antigravity-engines-extreme/blob/master/docs/COMPATIBILITY.md
+    about: Check the supported trucks for ETS2 and ATS.

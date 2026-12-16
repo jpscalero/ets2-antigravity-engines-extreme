@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a problem with the mod (engine missing, crash, wrong value).
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Fill in the fields below so we can reproduce it.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Euro Truck Simulator 2
+        - American Truck Simulator
+    validations:
+      required: true
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version
+      placeholder: "e.g. 1.58.1.0"
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version
+      placeholder: "e.g. 1.1"
+    validations:
+      required: true
+  - type: input
+    id: truck
+    attributes:
+      label: Truck
+      placeholder: "e.g. Scania S 2016 / Kenworth W900"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine
+      placeholder: "e.g. MegaPower 750 HP"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem and the steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: game.log.txt excerpt (optional)
+      description: Paste the lines related to the mod or to errors.
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I downloaded the correct package for my game.
+          required: true
+        - label: The mod is active in the Mod Manager.
+          required: true

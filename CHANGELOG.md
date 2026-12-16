@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Shared specification module (`scripts/mod_spec.py`) as the single source of truth for trucks, power range and the engine template.
+- Validator (`scripts/validate.py`) for manifest, source trees and built `.scs` packages.
+- Unit test suite (`tests/test_mod.py`) using the standard library `unittest`.
+- CI workflow (`ci.yml`) that runs tests, checks generated files and validates sources and packages.
+- Community files: issue forms, pull request template, Dependabot configuration and `.editorconfig`.
+- Documentation: installation guide, compatibility tables, development and release guide.
+
+### Changed
+- Packer reads the package version from `manifest.sii` and accepts `--output-dir`.
+- Release workflow now runs tests and validation before publishing and uses a package wildcard.
+- Contributing and security policies updated for ETS2 + ATS.
+
 ## [1.1.0] - 2026-12-16
 ### Added
 - American Truck Simulator support: 599 engines for each of the 19 native ATS trucks (`mod_files_ats`).

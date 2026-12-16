@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a new feature, truck or improvement for the mod.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want to add or change?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Euro Truck Simulator 2
+        - American Truck Simulator
+        - Both games
+        - Scripts / repository
+    validations:
+      required: true
