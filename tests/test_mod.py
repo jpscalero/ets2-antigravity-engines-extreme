@@ -56,11 +56,36 @@ class TestRepository(unittest.TestCase):
             self.assertEqual(stats["engines"], 599 * stats["trucks"])
 
     def test_docs_list_all_trucks(self):
-        for doc in ("README.md", os.path.join("docs", "COMPATIBILITY.md")):
+        docs = (
+            "README.md",
+            "README.es.md",
+            os.path.join("docs", "COMPATIBILITY.md"),
+            os.path.join("docs", "COMPATIBILITY.es.md"),
+        )
+        for doc in docs:
             with open(os.path.join(REPO_ROOT, doc), encoding="utf-8") as f:
                 text = f.read()
             for truck in list(mod_spec.ETS2_TRUCKS) + list(mod_spec.ATS_TRUCKS):
                 self.assertIn(truck, text, f"{truck} missing in {doc}")
+
+    def test_bilingual_docs_exist(self):
+        pairs = (
+            ("README.md", "README.es.md"),
+            ("CONTRIBUTING.md", "CONTRIBUTING.es.md"),
+            ("SECURITY.md", "SECURITY.es.md"),
+            ("CODE_OF_CONDUCT.md", "CODE_OF_CONDUCT.es.md"),
+            ("CHANGELOG.md", "CHANGELOG.es.md"),
+            (os.path.join("docs", "INSTALL.md"), os.path.join("docs", "INSTALL.es.md")),
+            (os.path.join("docs", "COMPATIBILITY.md"), os.path.join("docs", "COMPATIBILITY.es.md")),
+            (os.path.join("docs", "DEVELOPMENT.md"), os.path.join("docs", "DEVELOPMENT.es.md")),
+            (os.path.join("docs", "WIKI.md"), os.path.join("docs", "WIKI.es.md")),
+        )
+        for english, spanish in pairs:
+            for path in (english, spanish):
+                self.assertTrue(
+                    os.path.isfile(os.path.join(REPO_ROOT, path)),
+                    f"missing bilingual doc: {path}",
+                )
 
 
 class TestValidation(unittest.TestCase):

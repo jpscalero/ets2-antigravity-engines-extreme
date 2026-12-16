@@ -1,0 +1,29 @@
+name: Sugerencia de mejora (ES)
+description: Propón una función, un camión o una mejora para el mod.
+title: "[Mejora]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué quieres añadir o cambiar?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ¿Para qué sirve?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Alcance
+      options:
+        - Euro Truck Simulator 2
+        - American Truck Simulator
+        - Los dos juegos
+        - Scripts / repositorio
+    validations:
+      required: true

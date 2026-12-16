@@ -1,0 +1,70 @@
+name: Reporte de error (ES)
+description: Informa de un problema con el mod (motor que falta, fallo, valor incorrecto).
+title: "[Error]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por informar del problema. Rellena los campos para poder reproducirlo.
+        Si prefieres escribir en inglés, usa la plantilla "Bug report".
+  - type: dropdown
+    id: game
+    attributes:
+      label: Juego
+      options:
+        - Euro Truck Simulator 2
+        - American Truck Simulator
+    validations:
+      required: true
+  - type: input
+    id: game_version
+    attributes:
+      label: Versión del juego
+      placeholder: "p. ej. 1.58.1.0"
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Versión del mod
+      placeholder: "p. ej. 1.1"
+    validations:
+      required: true
+  - type: input
+    id: truck
+    attributes:
+      label: Camión
+      placeholder: "p. ej. Scania S 2016 / Kenworth W900"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Motor
+      placeholder: "p. ej. MegaPower 750 HP"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué ocurrió?
+      description: Describe el problema y los pasos para reproducirlo.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Fragmento de game.log.txt (opcional)
+      description: Pega las líneas relacionadas con el mod o con errores.
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Lista de comprobación
+      options:
+        - label: Descargué el paquete correcto para mi juego.
+          required: true
+        - label: El mod está activo en el Gestor de Mods.
+          required: true

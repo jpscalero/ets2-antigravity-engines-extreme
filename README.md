@@ -2,6 +2,8 @@
 
 ![Banner](banner.png)
 
+**🇬🇧 English** · [🇪🇸 Español](README.es.md)
+
 [![Release](https://img.shields.io/github/v/release/jpscalero/ets2-antigravity-engines-extreme?sort=semver)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/releases)
 [![CI](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml/badge.svg)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -166,10 +168,14 @@ More details: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 │   ├── dependabot.yml           # Weekly GitHub Actions updates
 │   └── pull_request_template.md
 ├── docs/
-│   ├── COMPATIBILITY.md         # Supported trucks per game
-│   ├── DEVELOPMENT.md           # Build, test and release workflow
-│   ├── INSTALL.md               # Installation guide and troubleshooting
-│   └── WIKI.md                  # Technical notes (physics and torque curve)
+│   ├── COMPATIBILITY.md         # Supported trucks per game (EN)
+│   ├── COMPATIBILITY.es.md      # Supported trucks per game (ES)
+│   ├── DEVELOPMENT.md           # Build, test and release workflow (EN)
+│   ├── DEVELOPMENT.es.md        # Build, test and release workflow (ES)
+│   ├── INSTALL.md               # Installation guide and troubleshooting (EN)
+│   ├── INSTALL.es.md            # Installation guide and troubleshooting (ES)
+│   ├── WIKI.md                  # Technical notes (EN)
+│   └── WIKI.es.md               # Technical notes (ES)
 ├── mod_files/                   # ETS2 source: def/vehicle/truck/<truck>/engine/*.sii
 ├── mod_files_ats/               # ATS source: def/vehicle/truck/<truck>/engine/*.sii
 ├── scripts/
@@ -179,12 +185,12 @@ More details: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 │   └── validate.py              # Checks manifest, sources and packages
 ├── tests/
 │   └── test_mod.py              # Unit tests (standard library unittest)
-├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
+├── CHANGELOG.md / CHANGELOG.es.md
+├── CODE_OF_CONDUCT.md / CODE_OF_CONDUCT.es.md
+├── CONTRIBUTING.md / CONTRIBUTING.es.md
 ├── LICENSE
-├── README.md
-├── SECURITY.md
+├── README.md / README.es.md
+├── SECURITY.md / SECURITY.es.md
 ├── manifest.sii                 # Package version and metadata
 ├── description.txt              # In-game description (EN/ES)
 └── mod_icon.png
@@ -192,22 +198,24 @@ More details: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ---
 
-## 🇪🇸 Resumen en español
+## 🇪🇸 Español
 
-Sistema de motores extremos para **Euro Truck Simulator 2** y **American Truck Simulator** (v1.58+). Añade 599 motores por camión, de 100 HP a 30.000 HP en pasos de 50 HP. Hay un paquete `.scs` para cada juego. El proyecto incluye generador, empaquetador, validador, pruebas unitarias, integración continua y documentación. Instalación y solución de problemas en [docs/INSTALL.md](docs/INSTALL.md).
+Toda la documentación está también en español. Empieza por [README.es.md](README.es.md) y [docs/INSTALL.es.md](docs/INSTALL.es.md).
 
 ---
 
-## 📚 Documentation
+## 📚 Documentation / Documentación
 
 - [GitHub Wiki](https://github.com/jpscalero/ets2-antigravity-engines-extreme/wiki) (English + Español)
-- [Installation guide](docs/INSTALL.md)
-- [Compatibility list](docs/COMPATIBILITY.md)
-- [Development and release workflow](docs/DEVELOPMENT.md)
-- [Technical wiki](docs/WIKI.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+- [Installation guide](docs/INSTALL.md) · [Guía de instalación](docs/INSTALL.es.md)
+- [Compatibility list](docs/COMPATIBILITY.md) · [Lista de compatibilidad](docs/COMPATIBILITY.es.md)
+- [Development and release workflow](docs/DEVELOPMENT.md) · [Desarrollo y publicación](docs/DEVELOPMENT.es.md)
+- [Technical wiki](docs/WIKI.md) · [Wiki técnica](docs/WIKI.es.md)
+- [Changelog](CHANGELOG.md) · [Cambios](CHANGELOG.es.md)
+- [Contributing](CONTRIBUTING.md) · [Contribuir](CONTRIBUTING.es.md)
+- [Security policy](SECURITY.md) · [Seguridad](SECURITY.es.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md) · [Código de conducta](CODE_OF_CONDUCT.es.md)
+- [README en español](README.es.md)
 
 ## ⚖ License
 

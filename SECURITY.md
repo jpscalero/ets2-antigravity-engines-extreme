@@ -1,5 +1,7 @@
 # Security Policy
 
+**🇬🇧 English** · [🇪🇸 Español](SECURITY.es.md)
+
 ## Supported versions
 
 | Version | ETS2 v1.58+ | ATS v1.58+ | Supported |

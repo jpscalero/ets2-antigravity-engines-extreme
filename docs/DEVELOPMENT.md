@@ -1,5 +1,7 @@
 # Development guide
 
+**🇬🇧 English** · [🇪🇸 Español](DEVELOPMENT.es.md)
+
 ## Requirements
 
 - Python 3.9 or newer. No third-party packages are required.

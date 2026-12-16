@@ -1,5 +1,7 @@
 # Contributing to Antigravity Engines
 
+**🇬🇧 English** · [🇪🇸 Español](CONTRIBUTING.es.md)
+
 Thank you for considering a contribution! This guide explains how to report problems and how to prepare a change.
 
 ## Reporting bugs

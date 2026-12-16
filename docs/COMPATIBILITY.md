@@ -1,5 +1,7 @@
 # Compatibility
 
+**🇬🇧 English** · [🇪🇸 Español](COMPATIBILITY.es.md)
+
 The mod targets the native SCS trucks of **ETS2 v1.58+** and **ATS v1.58+**. Each truck gets 599 engines (100 HP to 30,000 HP, step 50 HP). Engine files are stored in `def/vehicle/truck/<truck>/engine/eng_<hp>.sii`.
 
 ## Euro Truck Simulator 2 — 26 trucks

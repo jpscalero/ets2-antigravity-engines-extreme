@@ -1,5 +1,7 @@
 # 📘 Antigravity Engines - Technical Wiki
 
+**🇬🇧 English** · [🇪🇸 Español](WIKI.es.md)
+
 Welcome to the official technical documentation for the Antigravity Extreme Engines suite.
 
 Related docs: [Installation](INSTALL.md) · [Compatibility](COMPATIBILITY.md) · [Development](DEVELOPMENT.md).

@@ -1,0 +1,47 @@
+# Historial de cambios
+
+[🇬🇧 English](CHANGELOG.md) · **🇪🇸 Español**
+
+Todos los cambios importantes de este proyecto se documentan en este archivo.
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
+
+## [Unreleased]
+
+### Añadido
+- Módulo de especificación compartida (`scripts/mod_spec.py`) como fuente única para camiones, rango de potencia y plantilla del motor.
+- Validador (`scripts/validate.py`) para el manifiesto, las fuentes y los paquetes `.scs`.
+- Suite de pruebas unitarias (`tests/test_mod.py`) con `unittest` de la librería estándar.
+- Workflow de CI (`ci.yml`) que ejecuta pruebas, comprueba los archivos generados y valida fuentes y paquetes.
+- Archivos de comunidad: formularios de issues (inglés y español), plantilla de pull request, configuración de Dependabot y `.editorconfig`.
+- Documentación bilingüe (inglés y español): README, guía de instalación, tablas de compatibilidad, guía de desarrollo y wiki técnica.
+- Versiones en español de todas las guías y políticas: `README.es.md`, `docs/*.es.md`, `CONTRIBUTING.es.md`, `SECURITY.es.md`, `CODE_OF_CONDUCT.es.md` y `CHANGELOG.es.md`.
+
+### Cambiado
+- El empaquetador lee la versión del paquete desde `manifest.sii` y acepta `--output-dir`.
+- El workflow de release ejecuta pruebas y validaciones antes de publicar y usa un comodín para los paquetes.
+- Políticas de contribución y seguridad actualizadas para ETS2 + ATS.
+- Los archivos de motor usan LF en Git mediante `.gitattributes` para dar el mismo resultado en Windows y Linux.
+
+## [1.1.0] - 2026-12-16
+### Añadido
+- Soporte de American Truck Simulator: 599 motores para cada uno de los 19 camiones nativos de ATS (`mod_files_ats`).
+- Paquetes `.scs` separados para ETS2 y ATS.
+- Sonidos originales del camión (`@include "sound.sui"`).
+- Camiones de ETS2 que faltaban: Renault T, Scania (R, Streamline, R 2016, S 2016, S 2024e) y Volvo (FH16, FH16 2012, FH 2021, FH 2024).
+
+### Corregido
+- Carpeta y nombres de accesorio del Mercedes-Benz New Actros: `mercedes.actros_2014` -> `mercedes.actros2014`.
+- `generator.py` ahora coincide con los archivos de motor publicados y usa los nombres de carpeta correctos.
+- `packer.py` crea los dos paquetes usando rutas absolutas.
+- El workflow de release usa `actions/setup-python`.
+
+## [1.0.0] - 2026-04-30
+### Añadido
+- Primera versión de Antigravity Extreme Engines.
+- 599 motores personalizados para todos los camiones nativos.
+- Rango: de 100 HP a 30.000 HP.
+- Curvas de par personalizadas para estabilidad física.
+- Scripts de generación y empaquetado.
+- Documentación bilingüe (EN/ES).
+- Primer workflow de GitHub Actions.
