@@ -6,6 +6,7 @@
 [![CI](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml/badge.svg)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-blue.svg)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/wiki)
 
 High-performance engine suite for **Euro Truck Simulator 2** and **American Truck Simulator** (v1.58+). It adds 599 engines per truck, from 100 HP to 30,000 HP in 50 HP steps.
 
@@ -199,6 +200,7 @@ Sistema de motores extremos para **Euro Truck Simulator 2** y **American Truck S
 
 ## 📚 Documentation
 
+- [GitHub Wiki](https://github.com/jpscalero/ets2-antigravity-engines-extreme/wiki) (English + Español)
 - [Installation guide](docs/INSTALL.md)
 - [Compatibility list](docs/COMPATIBILITY.md)
 - [Development and release workflow](docs/DEVELOPMENT.md)
