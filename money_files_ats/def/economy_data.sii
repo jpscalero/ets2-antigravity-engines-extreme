@@ -71,8 +71,8 @@ economy_data : economy.data.storage
 	driver_max_cargo_damage: 6.0		# in %, decrease with skill
 	driver_maintenance_cost: (0.9, 1.5) 	# maintenance + insurance, range in $/km
 	minimal_driver_salary:	350	# fixed part of driver's pay
-	driver_revenue_coef_per_km: 13.4		# Revenue coefficient used during quick job and drivers jobs.
-	driver_cargo_market_revenue_coef_per_km: 15.4 # Revenue coefficient used during cargo market jobs for drivers.
+	driver_revenue_coef_per_km: 18.76		# Revenue coefficient used during quick job and drivers jobs.
+	driver_cargo_market_revenue_coef_per_km: 21.56 # Revenue coefficient used during cargo market jobs for drivers.
 
 	driver_hire_cost: 1500		# $
 
@@ -89,9 +89,9 @@ economy_data : economy.data.storage
 ## Skill job filtering
 ##
 
-	fixed_revenue: 12000	# in $
-	revenue_coef_per_km: 18.0 # Revenue coefficient per km used during freight market jobs.
-	cargo_market_revenue_coef_per_km: 20.0 # Revenue coefficient per km used during cargo market jobs.
+	fixed_revenue: 16800	# in $
+	revenue_coef_per_km: 25.2 # Revenue coefficient per km used during freight market jobs.
+	cargo_market_revenue_coef_per_km: 28.0 # Revenue coefficient per km used during cargo market jobs.
 
 	reward_bonus_level: 0.01
 

@@ -32,7 +32,7 @@ def read_template(game, base_dir=BASE_DIR):
 
 
 def render_economy(template_text, game):
-    """Return the economy_data.sii text with income values multiplied by x20."""
+    """Return the economy_data.sii text with income values multiplied by x28."""
     stock = mod_spec.MONEY_STOCK[game]
     lines = normalize_text(template_text).splitlines()
     counts = {key: 0 for key in mod_spec.MONEY_COEFFS}
@@ -83,7 +83,7 @@ def generate_game(game, base_dir=BASE_DIR):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate the Power Extreme Money x20 economy files."
+        description="Generate the Power Extreme Money x28 economy files."
     )
     parser.add_argument(
         "--game",

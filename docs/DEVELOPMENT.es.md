@@ -13,15 +13,15 @@
 | --- | --- |
 | `scripts/mod_spec.py` | Fuente única: camiones, rango de potencia, relación de par, plantilla y nombres de paquete. |
 | `scripts/generator.py` | Escribe todos los `.sii` de motor para ETS2 (`mod_files/`) y ATS (`mod_files_ats/`). |
-| `scripts/money_generator.py` | Escribe los archivos `def/economy_data.sii` de Money x20 para ETS2 (`money_files/`) y ATS (`money_files_ats/`). |
-| `scripts/packer.py` | Crea los cuatro paquetes `.scs` (motores + Money x20) con las carpetas de origen y los metadatos. |
-| `scripts/validate.py` | Comprueba los dos manifiestos, las carpetas de camiones, cada motor, los dos archivos de Money x20 y, con `--packages`, todos los `.scs`. |
+| `scripts/money_generator.py` | Escribe los archivos `def/economy_data.sii` de Money x28 para ETS2 (`money_files/`) y ATS (`money_files_ats/`). |
+| `scripts/packer.py` | Crea los cuatro paquetes `.scs` (motores + Money x28) con las carpetas de origen y los metadatos. |
+| `scripts/validate.py` | Comprueba los dos manifiestos, las carpetas de camiones, cada motor, los dos archivos de Money x28 y, con `--packages`, todos los `.scs`. |
 | `tests/test_mod.py` | Pruebas unitarias con `unittest` de la librería estándar. |
 | `mod_files/` | Código fuente de motores de ETS2 (`def/vehicle/truck/<truck>/engine/*.sii`). |
 | `mod_files_ats/` | Código fuente de motores de ATS (`def/vehicle/truck/<truck>/engine/*.sii`). |
-| `money_files/`, `money_files_ats/` | Código fuente de Money x20 (`def/economy_data.sii`). |
+| `money_files/`, `money_files_ats/` | Código fuente de Money x28 (`def/economy_data.sii`). |
 | `money_templates/` | Plantillas originales de economía que usa `money_generator.py`. |
-| `money_mod/` | Manifiesto, descripción e icono de Money x20. |
+| `money_mod/` | Manifiesto, descripción e icono de Money x28. |
 | `manifest.sii` | Metadatos del mod de motores. `package_version` controla los nombres de todos los `.scs`. |
 
 ## Comandos diarios
@@ -56,7 +56,7 @@ El validador devuelve código de salida `0` solo cuando pasan todas las comproba
 
 No edites los `.sii` generados a mano. El validador compara cada archivo con la plantilla y avisará de cualquier diferencia.
 
-## Actualizar el mod Money x20
+## Actualizar el mod Money x28
 
 Los cinco valores multiplicados están en `MONEY_STOCK` dentro de `scripts/mod_spec.py`. Los archivos originales completos de economía están en `money_templates/`.
 

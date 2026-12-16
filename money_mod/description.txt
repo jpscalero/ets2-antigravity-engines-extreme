@@ -1,9 +1,9 @@
 [ENGLISH]
-Power Extreme Money x20 v1.1
+Power Extreme Money x28 v1.1
 Money multiplier for Euro Truck Simulator 2 and American Truck Simulator v1.58+
 
 Features:
-- Multiplies job income by 20 (x20) for both games.
+- Multiplies job income by 28 (x28) for both games.
 - Applies to Freight Market jobs, Cargo Market jobs, Quick Jobs and hired drivers.
 - Multiplies the fixed part of the payment and every income coefficient per km.
 - Keeps all other economy values unchanged: fuel, fines, garages, loans, XP and starting money.
@@ -14,16 +14,16 @@ Features:
 Notes:
 - Use only one economy mod at a time. This mod replaces def/economy_data.sii.
 - Job offers already on the board update their price after loading the mod.
-- Expenses are not multiplied. Only income is multiplied by 20.
+- Expenses are not multiplied. Only income is multiplied by 28.
 
 Developed by jpscalero.
 
 [SPANISH]
-Power Extreme Money x20 v1.1
+Power Extreme Money x28 v1.1
 Multiplicador de ganancias para Euro Truck Simulator 2 y American Truck Simulator v1.58+
 
 Caracteristicas:
-- Multiplica por 20 (x20) las ganancias de los trabajos en los dos juegos.
+- Multiplica por 28 (x28) las ganancias de los trabajos en los dos juegos.
 - Se aplica al Mercado de fletes, Mercado de carga, Trabajos rapidos y conductores contratados.
 - Multiplica la parte fija del pago y todos los coeficientes de ingreso por km.
 - Mantiene igual el resto de la economia: combustible, multas, garajes, prestamos, experiencia y dinero inicial.
@@ -34,6 +34,6 @@ Caracteristicas:
 Notas:
 - Usa solo un mod de economia a la vez. Este mod reemplaza def/economy_data.sii.
 - Las ofertas que ya estan en el tablon actualizan su precio al cargar el mod.
-- Los gastos no se multiplican. Solo los ingresos se multiplican por 20.
+- Los gastos no se multiplican. Solo los ingresos se multiplican por 28.
 
 Desarrollado por jpscalero.
