@@ -320,6 +320,7 @@ class TestMoney(unittest.TestCase):
                             "description.txt",
                             "mod_icon.jpg",
                             "def/economy_data.sii",
+                            "def/damage_data.sii",
                         },
                     )
 

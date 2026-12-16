@@ -191,9 +191,10 @@ def validate_money_source(base_dir, game):
                 os.sep, "/"
             )
             on_disk.add(rel)
-    if expected_rel not in on_disk:
-        errors.append(f"money {game}: missing {source_dir}/{expected_rel}")
-    for extra in sorted(on_disk - {expected_rel}):
+    expected_rels = {expected_rel, mod_spec.DAMAGE_REL_PATH}
+    for missing_rel in sorted(expected_rels - on_disk):
+        errors.append(f"money {game}: missing {source_dir}/{missing_rel}")
+    for extra in sorted(on_disk - expected_rels):
         errors.append(f"money {game}: unexpected file {source_dir}/{extra}")
 
     if expected_rel in on_disk:
@@ -360,6 +361,10 @@ def validate_source(base_dir, game):
             for error in check_engine_content(truck, hp, text):
                 errors.append(f"{game}: {error}")
 
+    damage_path = os.path.join(base_dir, source_dir, *mod_spec.DAMAGE_REL_PATH.split("/"))
+    if not os.path.isfile(damage_path):
+        errors.append(f"{game}: missing {source_dir}/{mod_spec.DAMAGE_REL_PATH}")
+
     stats = {"trucks": len(trucks), "engines": engine_count}
     return errors, stats
 
@@ -423,6 +428,11 @@ def validate_package(package_path, game, version):
                 text = zipf.read(rel_path).decode("utf-8")
                 for error in check_engine_content(truck, hp, text):
                     errors.append(f"{os.path.basename(package_path)}: {error}")
+
+            if mod_spec.DAMAGE_REL_PATH not in names:
+                errors.append(
+                    f"{os.path.basename(package_path)}: missing {mod_spec.DAMAGE_REL_PATH}"
+                )
     except zipfile.BadZipFile:
         return [f"{os.path.basename(package_path)}: not a valid zip archive"], {
             "engines": 0
@@ -443,6 +453,7 @@ def validate_money_package(package_path, game, version, base_dir=BASE_DIR):
         "description.txt",
         "mod_icon.jpg",
         mod_spec.MONEY_ECONOMY_REL_PATH,
+        mod_spec.DAMAGE_REL_PATH,
     }
     try:
         with zipfile.ZipFile(package_path) as zipf:

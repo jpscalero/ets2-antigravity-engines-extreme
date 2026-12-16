@@ -97,6 +97,7 @@ MONEY_MULTIPLIER = Decimal("44.8")
 MONEY_META_DIR = "money_mod"
 MONEY_ROOT_FILES = ("manifest.sii", "description.txt", "mod_icon.jpg")
 MONEY_ECONOMY_REL_PATH = "def/economy_data.sii"
+DAMAGE_REL_PATH = "def/damage_data.sii"
 MONEY_COEFFS = (
     "fixed_revenue",
     "revenue_coef_per_km",

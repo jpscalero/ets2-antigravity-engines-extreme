@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - Power Extreme Money x44.8 companion mod for ETS2 and ATS: multiplies job income by 44.8 with the native economy file and only five changed values.
+- Damage disabled: truck, trailer and cargo no longer take damage (zero damage coefficients in `def/damage_data.sii`) in both the engines and Money x44.8 packages.
 - Money x44.8 tooling: `scripts/money_generator.py`, stock templates in `money_templates/`, metadata in `money_mod/`, packer and validator support, package files `Power_Extreme_Money_x44.8_ETS2_v1.1.scs` and `Power_Extreme_Money_x44.8_ATS_v1.1.scs`.
 - Documentation for the Money x44.8 mod: `docs/MONEY.md` and `docs/MONEY.es.md`.
 - Shared specification module (`scripts/mod_spec.py`) as the single source of truth for trucks, power range and the engine template.
