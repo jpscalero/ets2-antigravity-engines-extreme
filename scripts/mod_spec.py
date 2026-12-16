@@ -7,6 +7,7 @@ tests all import from here.
 
 import os
 import re
+from decimal import Decimal
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST_FILE = "manifest.sii"
@@ -91,6 +92,49 @@ GAMES = {
     },
 }
 
+# Money x20 mod
+MONEY_MULTIPLIER = 20
+MONEY_META_DIR = "money_mod"
+MONEY_ROOT_FILES = ("manifest.sii", "description.txt", "mod_icon.jpg")
+MONEY_ECONOMY_REL_PATH = "def/economy_data.sii"
+MONEY_COEFFS = (
+    "fixed_revenue",
+    "revenue_coef_per_km",
+    "cargo_market_revenue_coef_per_km",
+    "driver_revenue_coef_per_km",
+    "driver_cargo_market_revenue_coef_per_km",
+)
+MONEY_STOCK = {
+    "ets2": {
+        "fixed_revenue": "600",
+        "revenue_coef_per_km": "0.9",
+        "cargo_market_revenue_coef_per_km": "1.0",
+        "driver_revenue_coef_per_km": "0.67",
+        "driver_cargo_market_revenue_coef_per_km": "0.70",
+    },
+    "ats": {
+        "fixed_revenue": "600",
+        "revenue_coef_per_km": "0.9",
+        "cargo_market_revenue_coef_per_km": "1.0",
+        "driver_revenue_coef_per_km": "0.67",
+        "driver_cargo_market_revenue_coef_per_km": "0.77",
+    },
+}
+MONEY_GAMES = {
+    "ets2": {
+        "label": "Euro Truck Simulator 2",
+        "short": "ETS2",
+        "template": "money_templates/economy_data_ets2.sii",
+        "source_dir": "money_files",
+    },
+    "ats": {
+        "label": "American Truck Simulator",
+        "short": "ATS",
+        "template": "money_templates/economy_data_ats.sii",
+        "source_dir": "money_files_ats",
+    },
+}
+
 ENGINE_TEMPLATE = """SiiNunit
 {{
 accessory_engine_data : eng_{hp}.{truck}.engine
@@ -159,6 +203,28 @@ def engine_rel_path(truck, hp):
 def mod_filename(game, version):
     """Return the package filename for a game and mod version."""
     return f"Power_Extreme_Engines_{GAMES[game]['short']}_v{version}.scs"
+
+
+def money_mod_filename(game, version):
+    """Return the Money x20 package filename for a game and mod version."""
+    return f"Power_Extreme_Money_x20_{MONEY_GAMES[game]['short']}_v{version}.scs"
+
+
+def scaled_value(stock_token):
+    """Return the stock numeric token multiplied by MONEY_MULTIPLIER."""
+    value = Decimal(stock_token) * Decimal(MONEY_MULTIPLIER)
+    text = format(value.normalize(), "f")
+    if "." in stock_token and "." not in text:
+        text += ".0"
+    return text
+
+
+def expected_money_values(game):
+    """Return the expected money data values for one game."""
+    return {
+        key: scaled_value(stock)
+        for key, stock in MONEY_STOCK[game].items()
+    }
 
 
 def read_version(base_dir=REPO_ROOT):

@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- Power Extreme Money x20 companion mod for ETS2 and ATS: multiplies job income by 20 with the native economy file and only five changed values.
+- Money x20 tooling: `scripts/money_generator.py`, stock templates in `money_templates/`, metadata in `money_mod/`, packer and validator support, package files `Power_Extreme_Money_x20_ETS2_v1.1.scs` and `Power_Extreme_Money_x20_ATS_v1.1.scs`.
+- Documentation for the Money x20 mod: `docs/MONEY.md` and `docs/MONEY.es.md`.
 - Shared specification module (`scripts/mod_spec.py`) as the single source of truth for trucks, power range and the engine template.
 - Validator (`scripts/validate.py`) for manifest, source trees and built `.scs` packages.
 - Unit test suite (`tests/test_mod.py`) using the standard library `unittest`.

@@ -28,6 +28,7 @@ jobs:
       - name: Check generated files are up to date
         run: |
           python scripts/generator.py
+          python scripts/money_generator.py
           git diff --exit-code
 
       - name: Validate mod sources

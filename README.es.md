@@ -12,6 +12,8 @@
 
 Suite de motores de alto rendimiento para **Euro Truck Simulator 2** y **American Truck Simulator** (v1.58+). Añade 599 motores por camión, de 100 HP a 30.000 HP en pasos de 50 HP.
 
+El mismo repositorio incluye el mod complementario **Power Extreme Money x20**, que multiplica por 20 todas las ganancias de los trabajos en los dos juegos.
+
 ---
 
 ## 📦 Paquetes
@@ -23,6 +25,15 @@ Suite de motores de alto rendimiento para **Euro Truck Simulator 2** y **America
 
 Descarga los paquetes en la [última release](https://github.com/jpscalero/power-extreme-engines/releases) o créalos con los scripts.
 
+### 💰 Mod complementario Money x20
+
+| Juego | Paquete | Efecto | Carpeta de instalación |
+| --- | --- | --- | --- |
+| Euro Truck Simulator 2 | `Power_Extreme_Money_x20_ETS2_v1.1.scs` | Ganancias x20 | `Documents/Euro Truck Simulator 2/mod` |
+| American Truck Simulator | `Power_Extreme_Money_x20_ATS_v1.1.scs` | Ganancias x20 | `Documents/American Truck Simulator/mod` |
+
+Multiplica por 20 la parte fija y todos los coeficientes de ingreso del Mercado de fletes, Mercado de carga, Trabajos rápidos y conductores contratados. Gastos, multas, XP y dinero inicial no cambian. Detalles: [docs/MONEY.es.md](docs/MONEY.es.md) · [docs/MONEY.md](docs/MONEY.md).
+
 ---
 
 ## ✨ Características
@@ -32,7 +43,8 @@ Descarga los paquetes en la [última release](https://github.com/jpscalero/power
 - **Nombres internos correctos:** cada motor usa el nombre interno real del camión (`eng_<hp>.<truck>.engine`).
 - **Sonidos originales:** cada motor incluye el `sound.sui` del propio camión.
 - **Dos juegos, dos paquetes:** ETS2 y ATS usan carpetas de origen y archivos `.scs` separados.
-- **Controles automáticos:** especificación compartida, generador, empaquetador, validador, pruebas unitarias y CI con GitHub Actions.
+- **Mod complementario Money x20:** multiplica por 20 todas las ganancias de los trabajos con el archivo de economía nativo y solo cinco valores cambiados.
+- **Controles automáticos:** especificación compartida, generador, empaquetador, validador, 25 pruebas unitarias y CI con GitHub Actions.
 
 ### Resumen técnico
 
@@ -128,16 +140,17 @@ Más detalles y solución de problemas: [docs/INSTALL.es.md](docs/INSTALL.es.md)
 No hacen falta librerías externas de Python. Basta con Python 3.9 o superior.
 
 ```bash
-# 1. Regenerar todos los archivos .sii de ETS2 y ATS
+# 1. Regenerar los archivos de motor y los dos archivos de economía de Money x20
 python scripts/generator.py
+python scripts/money_generator.py
 
 # 2. Ejecutar las pruebas unitarias
 python -m unittest discover -s tests -v
 
-# 3. Validar el código fuente (manifiesto, camiones, 26.955 motores)
+# 3. Validar el código fuente (manifiesto, camiones, 26.955 motores, Money x20)
 python scripts/validate.py
 
-# 4. Crear los dos paquetes .scs
+# 4. Crear los cuatro paquetes .scs (motores + Money x20)
 python scripts/packer.py
 
 # 5. Validar los paquetes creados
@@ -151,6 +164,7 @@ Opciones útiles:
 | `python scripts/generator.py --game ets2` | Regenerar solo los archivos de ETS2 |
 | `python scripts/generator.py --game ats` | Regenerar solo los archivos de ATS |
 | `python scripts/packer.py --output-dir dist` | Escribir los `.scs` en `dist/` |
+| `python scripts/packer.py --mod money` | Crear solo los dos paquetes de Money x20 |
 | `python scripts/validate.py --game ats --packages` | Validar solo ATS y su paquete |
 
 Más detalles: [docs/DEVELOPMENT.es.md](docs/DEVELOPMENT.es.md).
@@ -171,14 +185,20 @@ Más detalles: [docs/DEVELOPMENT.es.md](docs/DEVELOPMENT.es.md).
 │   ├── COMPATIBILITY.md / COMPATIBILITY.es.md
 │   ├── DEVELOPMENT.md / DEVELOPMENT.es.md
 │   ├── INSTALL.md / INSTALL.es.md
+│   ├── MONEY.md / MONEY.es.md
 │   └── WIKI.md / WIKI.es.md
-├── mod_files/                   # Fuente ETS2: def/vehicle/truck/<truck>/engine/*.sii
-├── mod_files_ats/               # Fuente ATS: def/vehicle/truck/<truck>/engine/*.sii
+├── mod_files/                   # Fuente de motores ETS2: def/vehicle/truck/<truck>/engine/*.sii
+├── mod_files_ats/               # Fuente de motores ATS: def/vehicle/truck/<truck>/engine/*.sii
+├── money_files/                 # Fuente Money x20 ETS2: def/economy_data.sii
+├── money_files_ats/             # Fuente Money x20 ATS: def/economy_data.sii
+├── money_mod/                   # Manifiesto, descripción e icono de Money x20
+├── money_templates/             # Plantillas originales de economy_data.sii (ETS2 + ATS)
 ├── scripts/
-│   ├── mod_spec.py              # Fuente única: camiones, rango, plantilla
+│   ├── mod_spec.py              # Fuente única: camiones, rango, plantillas y valores de Money x20
 │   ├── generator.py             # Escribe los archivos de motor
-│   ├── packer.py                # Crea los paquetes .scs
-│   └── validate.py              # Comprueba manifiesto, fuentes y paquetes
+│   ├── money_generator.py       # Escribe los archivos de economía de Money x20
+│   ├── packer.py                # Crea los cuatro paquetes .scs
+│   └── validate.py              # Comprueba manifiestos, fuentes y paquetes
 ├── tests/
 │   └── test_mod.py              # Pruebas unitarias (unittest)
 ├── CHANGELOG.md / CHANGELOG.es.md
@@ -198,6 +218,7 @@ Más detalles: [docs/DEVELOPMENT.es.md](docs/DEVELOPMENT.es.md).
 
 - [Wiki de GitHub](https://github.com/jpscalero/power-extreme-engines/wiki) (English + Español)
 - [Guía de instalación](docs/INSTALL.es.md) · [Installation guide](docs/INSTALL.md)
+- [Guía Money x20](docs/MONEY.es.md) · [Money x20 guide](docs/MONEY.md)
 - [Lista de compatibilidad](docs/COMPATIBILITY.es.md) · [Compatibility list](docs/COMPATIBILITY.md)
 - [Desarrollo y publicación](docs/DEVELOPMENT.es.md) · [Development and release workflow](docs/DEVELOPMENT.md)
 - [Wiki técnica](docs/WIKI.es.md) · [Technical wiki](docs/WIKI.md)

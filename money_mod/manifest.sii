@@ -1,0 +1,11 @@
+SiiNunit
+{
+mod_package : .package_data {
+	package_version: "1.1"
+	display_name: "Power Extreme Money x20 (ETS2 & ATS)"
+	author: "jpscalero"
+	category[]: "other"
+	icon: "mod_icon.jpg"
+	description_file: "description.txt"
+}
+}

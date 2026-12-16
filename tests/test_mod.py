@@ -1,4 +1,5 @@
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -9,6 +10,7 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 
 import generator  # noqa: E402
 import mod_spec  # noqa: E402
+import money_generator  # noqa: E402
 import packer  # noqa: E402
 import validate  # noqa: E402
 
@@ -88,6 +90,7 @@ class TestRepository(unittest.TestCase):
             ("CODE_OF_CONDUCT.md", "CODE_OF_CONDUCT.es.md"),
             ("CHANGELOG.md", "CHANGELOG.es.md"),
             (os.path.join("docs", "INSTALL.md"), os.path.join("docs", "INSTALL.es.md")),
+            (os.path.join("docs", "MONEY.md"), os.path.join("docs", "MONEY.es.md")),
             (os.path.join("docs", "COMPATIBILITY.md"), os.path.join("docs", "COMPATIBILITY.es.md")),
             (os.path.join("docs", "DEVELOPMENT.md"), os.path.join("docs", "DEVELOPMENT.es.md")),
             (os.path.join("docs", "WIKI.md"), os.path.join("docs", "WIKI.es.md")),
@@ -197,6 +200,128 @@ class TestGenerator(unittest.TestCase):
             with open(committed, encoding="utf-8") as f:
                 expected = f.read().replace("\r\n", "\n")
             self.assertEqual(generated, expected)
+
+
+class TestMoney(unittest.TestCase):
+    def test_money_values_scaled(self):
+        self.assertEqual(mod_spec.scaled_value("600"), "12000")
+        self.assertEqual(mod_spec.scaled_value("0.9"), "18.0")
+        self.assertEqual(mod_spec.scaled_value("1.0"), "20.0")
+        self.assertEqual(mod_spec.scaled_value("0.67"), "13.4")
+        self.assertEqual(mod_spec.scaled_value("0.70"), "14.0")
+        self.assertEqual(mod_spec.scaled_value("0.77"), "15.4")
+        self.assertEqual(
+            mod_spec.expected_money_values("ets2")[
+                "driver_cargo_market_revenue_coef_per_km"
+            ],
+            "14.0",
+        )
+        self.assertEqual(
+            mod_spec.expected_money_values("ats")[
+                "driver_cargo_market_revenue_coef_per_km"
+            ],
+            "15.4",
+        )
+
+    def test_money_templates_stock(self):
+        for game in mod_spec.MONEY_GAMES:
+            self.assertEqual(validate.money_template_errors(REPO_ROOT, game), [], game)
+
+    def test_money_sources_valid(self):
+        for game in mod_spec.MONEY_GAMES:
+            errors, stats = validate.validate_money_source(REPO_ROOT, game)
+            self.assertEqual(errors, [], game)
+            self.assertEqual(stats["files"], 1)
+            source = os.path.join(
+                REPO_ROOT,
+                mod_spec.MONEY_GAMES[game]["source_dir"],
+                "def",
+                "economy_data.sii",
+            )
+            with open(source, encoding="utf-8") as f:
+                text = f.read()
+            values, counts = validate.economy_values(text)
+            for key, expected in mod_spec.expected_money_values(game).items():
+                self.assertEqual(counts[key], 1, f"{game}: {key}")
+                self.assertEqual(values[key], expected, f"{game}: {key}")
+
+    def test_money_metadata_valid(self):
+        version = mod_spec.read_version(REPO_ROOT)
+        self.assertEqual(validate.validate_money_metadata(REPO_ROOT, version), [])
+
+    def test_money_generator_reproduces_committed_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copytree(
+                os.path.join(REPO_ROOT, "money_templates"),
+                os.path.join(tmp, "money_templates"),
+            )
+            for game in mod_spec.MONEY_GAMES:
+                self.assertEqual(
+                    money_generator.generate_game(game, base_dir=tmp), 1
+                )
+                generated = os.path.join(
+                    tmp,
+                    mod_spec.MONEY_GAMES[game]["source_dir"],
+                    "def",
+                    "economy_data.sii",
+                )
+                committed = os.path.join(
+                    REPO_ROOT,
+                    mod_spec.MONEY_GAMES[game]["source_dir"],
+                    "def",
+                    "economy_data.sii",
+                )
+                with open(generated, encoding="utf-8") as f:
+                    generated_text = f.read()
+                with open(committed, encoding="utf-8") as f:
+                    committed_text = f.read()
+                self.assertEqual(generated_text, committed_text, game)
+
+    def test_detects_wrong_money_value(self):
+        template_text = money_generator.read_template("ats", base_dir=REPO_ROOT)
+        text = money_generator.render_economy(template_text, "ats")
+        tampered = text.replace(
+            "revenue_coef_per_km: 18.0", "revenue_coef_per_km: 9.0"
+        )
+        errors = validate.check_money_content("ats", tampered, template_text)
+        self.assertTrue(errors)
+        self.assertTrue(any("revenue_coef_per_km" in error for error in errors))
+
+    def test_money_packages_build_and_validate(self):
+        version = mod_spec.read_version(REPO_ROOT)
+        with tempfile.TemporaryDirectory() as tmp:
+            outputs = packer.pack_money_all(base_dir=REPO_ROOT, output_dir=tmp)
+            self.assertEqual(len(outputs), 2)
+            for game, path in zip(mod_spec.MONEY_GAMES, outputs):
+                self.assertTrue(os.path.isfile(path))
+                self.assertTrue(
+                    os.path.basename(path).startswith("Power_Extreme_Money_x20_")
+                )
+                errors, stats = validate.validate_money_package(
+                    path, game, version, REPO_ROOT
+                )
+                self.assertEqual(
+                    errors, [], f"{game} money package validation failed"
+                )
+                self.assertEqual(stats["files"], 1)
+
+    def test_money_package_contents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ets2_pkg, ats_pkg = packer.pack_money_all(
+                base_dir=REPO_ROOT, output_dir=tmp
+            )
+            for path in (ets2_pkg, ats_pkg):
+                with zipfile.ZipFile(path) as zipf:
+                    names = set(zipf.namelist())
+                    self.assertEqual(
+                        names,
+                        {
+                            "manifest.sii",
+                            "description.txt",
+                            "mod_icon.jpg",
+                            "def/economy_data.sii",
+                        },
+                    )
 
 
 if __name__ == "__main__":

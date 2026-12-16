@@ -9,6 +9,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el p
 ## [Unreleased]
 
 ### Añadido
+- Mod complementario Power Extreme Money x20 para ETS2 y ATS: multiplica por 20 las ganancias de los trabajos con el archivo de economía nativo y solo cinco valores cambiados.
+- Herramientas de Money x20: `scripts/money_generator.py`, plantillas originales en `money_templates/`, metadatos en `money_mod/`, soporte en empaquetador y validador, y paquetes `Power_Extreme_Money_x20_ETS2_v1.1.scs` y `Power_Extreme_Money_x20_ATS_v1.1.scs`.
+- Documentación del mod Money x20: `docs/MONEY.es.md` y `docs/MONEY.md`.
 - Módulo de especificación compartida (`scripts/mod_spec.py`) como fuente única para camiones, rango de potencia y plantilla del motor.
 - Validador (`scripts/validate.py`) para el manifiesto, las fuentes y los paquetes `.scs`.
 - Suite de pruebas unitarias (`tests/test_mod.py`) con `unittest` de la librería estándar.

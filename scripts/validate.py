@@ -6,11 +6,13 @@ import re
 import struct
 import sys
 import zipfile
+from decimal import Decimal
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 
 import mod_spec  # noqa: E402
+import money_generator  # noqa: E402
 
 BASE_DIR = mod_spec.REPO_ROOT
 
@@ -94,6 +96,158 @@ def icon_errors(data, name=mod_spec.ICON_FILE):
             f"{name}: icon is {dimensions[0]}x{dimensions[1]},"
             f" expected {ICON_SIZE[0]}x{ICON_SIZE[1]}"
         )
+    return errors
+
+
+def economy_values(text):
+    """Return income values and occurrence counts from an economy file."""
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    values = {}
+    counts = {}
+    for line in normalized.splitlines():
+        for key in mod_spec.MONEY_COEFFS:
+            match = re.match(
+                rf"^\s*{re.escape(key)}\s*:\s*([0-9]+(?:\.[0-9]+)?)(?:\s|#|$)", line
+            )
+            if match:
+                counts[key] = counts.get(key, 0) + 1
+                values[key] = match.group(1)
+    return values, counts
+
+
+def money_template_errors(base_dir, game):
+    """Check that the stock economy template for one game is complete."""
+    errors = []
+    rel_path = mod_spec.MONEY_GAMES[game]["template"]
+    path = os.path.join(base_dir, rel_path)
+    if not os.path.isfile(path):
+        return [f"money {game}: missing template {rel_path}"]
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            text = f.read()
+    except UnicodeDecodeError:
+        return [f"money {game}: template is not valid UTF-8"]
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    if "economy_data : economy.data.storage" not in normalized:
+        errors.append(f"money {game}: template is missing economy_data unit")
+    if normalized.count("{") != normalized.count("}"):
+        errors.append(f"money {game}: template has unbalanced braces")
+    values, counts = economy_values(normalized)
+    for key, stock in mod_spec.MONEY_STOCK[game].items():
+        if counts.get(key, 0) != 1:
+            errors.append(f"money {game}: template must contain {key} exactly once")
+        elif Decimal(values[key]) != Decimal(stock):
+            errors.append(
+                f"money {game}: template {key} is {values[key]}, expected stock {stock}"
+            )
+    return errors
+
+
+def check_money_content(game, text, template_text):
+    """Compare one economy_data.sii with the expected x20 output. Return errors."""
+    errors = []
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not normalized.endswith("\n"):
+        normalized += "\n"
+    try:
+        expected = money_generator.render_economy(template_text, game)
+    except ValueError as exc:
+        return [f"money {game}: {exc}"]
+    if normalized != expected:
+        errors.append(
+            f"money {game}: economy_data.sii differs from the generator template"
+        )
+    if "economy_data : economy.data.storage" not in normalized:
+        errors.append(f"money {game}: missing economy_data unit")
+    if normalized.count("{") != normalized.count("}"):
+        errors.append(f"money {game}: unbalanced braces")
+    values, counts = economy_values(normalized)
+    for key, expected_value in mod_spec.expected_money_values(game).items():
+        if counts.get(key, 0) != 1:
+            errors.append(f"money {game}: {key} must appear exactly once")
+        elif Decimal(values[key]) != Decimal(expected_value):
+            errors.append(
+                f"money {game}: {key} is {values[key]}, expected x"
+                f"{mod_spec.MONEY_MULTIPLIER} value {expected_value}"
+            )
+    return errors
+
+
+def validate_money_source(base_dir, game):
+    """Validate the Money x20 template and source tree for one game."""
+    errors = money_template_errors(base_dir, game)
+    source_dir = mod_spec.MONEY_GAMES[game]["source_dir"]
+    root = os.path.join(base_dir, source_dir)
+    expected_rel = mod_spec.MONEY_ECONOMY_REL_PATH
+    expected_path = os.path.join(root, *expected_rel.split("/"))
+    if not os.path.isdir(root):
+        errors.append(f"money {game}: missing folder {source_dir}")
+        return errors, {"files": 0}
+
+    on_disk = set()
+    for dirpath, _dirs, files in os.walk(root):
+        for name in files:
+            rel = os.path.relpath(os.path.join(dirpath, name), root).replace(
+                os.sep, "/"
+            )
+            on_disk.add(rel)
+    if expected_rel not in on_disk:
+        errors.append(f"money {game}: missing {source_dir}/{expected_rel}")
+    for extra in sorted(on_disk - {expected_rel}):
+        errors.append(f"money {game}: unexpected file {source_dir}/{extra}")
+
+    if expected_rel in on_disk:
+        try:
+            with open(expected_path, encoding="utf-8-sig") as f:
+                text = f.read()
+            template_text = money_generator.read_template(game, base_dir=base_dir)
+            errors.extend(check_money_content(game, text, template_text))
+        except (OSError, UnicodeDecodeError) as exc:
+            errors.append(f"money {game}: cannot read economy file: {exc}")
+
+    return errors, {"files": 1 if expected_rel in on_disk else 0}
+
+
+def validate_money_metadata(base_dir, version):
+    """Validate the Money x20 manifest and metadata files. Return errors."""
+    errors = []
+    meta_dir = os.path.join(base_dir, mod_spec.MONEY_META_DIR)
+    manifest_path = os.path.join(meta_dir, "manifest.sii")
+    if not os.path.isfile(manifest_path):
+        return [f"money: missing {mod_spec.MONEY_META_DIR}/manifest.sii"]
+    with open(manifest_path, encoding="utf-8") as f:
+        text = f.read()
+
+    if f'package_version: "{version}"' not in text:
+        errors.append(f"money manifest.sii: version does not match {version}")
+    for field in ("display_name", "author", "icon", "description_file"):
+        if not re.search(rf"{field}:\s*\"[^\"]+\"", text):
+            errors.append(f"money manifest.sii: {field} is missing")
+    errors.extend(category_errors(text, "money manifest.sii"))
+
+    for referenced in ("mod_icon.jpg", "description.txt"):
+        if not os.path.isfile(os.path.join(meta_dir, referenced)):
+            errors.append(f"money: missing {mod_spec.MONEY_META_DIR}/{referenced}")
+        if referenced not in text:
+            errors.append(f"money manifest.sii: {referenced} is not referenced")
+
+    icon_path = os.path.join(meta_dir, "mod_icon.jpg")
+    if os.path.isfile(icon_path):
+        with open(icon_path, "rb") as f:
+            errors.extend(
+                icon_errors(f.read(), f"{mod_spec.MONEY_META_DIR}/mod_icon.jpg")
+            )
+
+    description_path = os.path.join(meta_dir, "description.txt")
+    if os.path.isfile(description_path):
+        try:
+            with open(description_path, encoding="utf-8") as f:
+                f.read()
+        except UnicodeDecodeError:
+            errors.append("money description.txt: not valid UTF-8")
+
+    if text.count("{") != text.count("}"):
+        errors.append("money manifest.sii: unbalanced braces")
     return errors
 
 
@@ -277,6 +431,66 @@ def validate_package(package_path, game, version):
     return errors, {"engines": len(expected_paths)}
 
 
+def validate_money_package(package_path, game, version, base_dir=BASE_DIR):
+    """Validate one built Money x20 .scs archive. Return (errors, stats)."""
+    errors = []
+    label = os.path.basename(package_path)
+    if not os.path.isfile(package_path):
+        return [f"Missing package: {label}"], {"files": 0}
+
+    expected_names = {
+        "manifest.sii",
+        "description.txt",
+        "mod_icon.jpg",
+        mod_spec.MONEY_ECONOMY_REL_PATH,
+    }
+    try:
+        with zipfile.ZipFile(package_path) as zipf:
+            bad = zipf.testzip()
+            if bad is not None:
+                return [f"{label}: corrupt entry {bad}"], {"files": 0}
+            names = set(zipf.namelist())
+
+            for missing in sorted(expected_names - names):
+                errors.append(f"{label}: missing {missing}")
+            for extra in sorted(names - expected_names):
+                errors.append(f"{label}: unexpected {extra}")
+
+            if "manifest.sii" in names:
+                manifest_text = zipf.read("manifest.sii").decode("utf-8")
+                if f'package_version: "{version}"' not in manifest_text:
+                    errors.append(
+                        f"{label}: manifest version does not match {version}"
+                    )
+                errors.extend(category_errors(manifest_text, label))
+                for referenced in ("mod_icon.jpg", "description.txt"):
+                    if referenced not in manifest_text:
+                        errors.append(
+                            f"{label}: manifest does not reference {referenced}"
+                        )
+
+            if "mod_icon.jpg" in names:
+                for error in icon_errors(zipf.read("mod_icon.jpg"), "mod_icon.jpg"):
+                    errors.append(f"{label}: {error}")
+
+            if mod_spec.MONEY_ECONOMY_REL_PATH in names:
+                text = zipf.read(mod_spec.MONEY_ECONOMY_REL_PATH).decode("utf-8")
+                try:
+                    template_text = money_generator.read_template(
+                        game, base_dir=base_dir
+                    )
+                    for error in check_money_content(game, text, template_text):
+                        errors.append(f"{label}: {error}")
+                except (OSError, UnicodeDecodeError) as exc:
+                    errors.append(f"{label}: cannot read template: {exc}")
+    except zipfile.BadZipFile:
+        return [f"{label}: not a valid zip archive"], {"files": 0}
+
+    return errors, {
+        "files": 1 if mod_spec.MONEY_ECONOMY_REL_PATH in names else 0
+    }
+
+
 def validate_all(base_dir=BASE_DIR, games=None, packages=False):
     """Validate sources and, optionally, the built packages. Return (errors, stats)."""
     games = games or list(mod_spec.GAMES)
@@ -291,6 +505,20 @@ def validate_all(base_dir=BASE_DIR, games=None, packages=False):
         errors.extend(game_errors)
         stats[game] = game_stats
 
+    money_stats = {}
+    for game in mod_spec.MONEY_GAMES:
+        if game not in games:
+            continue
+        src_errors, src_stats = validate_money_source(base_dir, game)
+        errors.extend(src_errors)
+        money_stats[game] = {"files": src_stats["files"]}
+    stats["money"] = money_stats
+
+    if version:
+        errors.extend(validate_money_metadata(base_dir, version))
+    else:
+        errors.append("Cannot validate money manifest without a manifest version")
+
     if packages:
         if not version:
             errors.append("Cannot validate packages without a manifest version")
@@ -302,6 +530,17 @@ def validate_all(base_dir=BASE_DIR, games=None, packages=False):
                 pkg_errors, pkg_stats = validate_package(package_path, game, version)
                 errors.extend(pkg_errors)
                 stats[game]["package_engines"] = pkg_stats["engines"]
+            for game in mod_spec.MONEY_GAMES:
+                if game not in games:
+                    continue
+                money_path = os.path.join(
+                    base_dir, mod_spec.money_mod_filename(game, version)
+                )
+                pkg_errors, pkg_stats = validate_money_package(
+                    money_path, game, version, base_dir
+                )
+                errors.extend(pkg_errors)
+                money_stats[game]["package_files"] = pkg_stats["files"]
 
     return errors, stats, version
 
@@ -340,6 +579,20 @@ def main():
             f"trucks={game_stats.get('trucks', 0)} engines={game_stats.get('engines', 0)}"
             + (
                 f" package_engines={game_stats.get('package_engines', 0)}"
+                if args.packages
+                else ""
+            )
+        )
+
+    for game in mod_spec.MONEY_GAMES:
+        if game not in games:
+            continue
+        money_stats = stats.get("money", {}).get(game, {})
+        print(
+            f"[MONEY {mod_spec.MONEY_GAMES[game]['short']}] version={version} "
+            f"multiplier=x{mod_spec.MONEY_MULTIPLIER} files={money_stats.get('files', 0)}"
+            + (
+                f" package_files={money_stats.get('package_files', 0)}"
                 if args.packages
                 else ""
             )

@@ -13,18 +13,23 @@
 | --- | --- |
 | `scripts/mod_spec.py` | Fuente única: camiones, rango de potencia, relación de par, plantilla y nombres de paquete. |
 | `scripts/generator.py` | Escribe todos los `.sii` de motor para ETS2 (`mod_files/`) y ATS (`mod_files_ats/`). |
-| `scripts/packer.py` | Crea los dos paquetes `.scs` con las carpetas de origen y los metadatos de la raíz. |
-| `scripts/validate.py` | Comprueba el manifiesto, las carpetas de camiones, cada motor y, con `--packages`, los `.scs`. |
+| `scripts/money_generator.py` | Escribe los archivos `def/economy_data.sii` de Money x20 para ETS2 (`money_files/`) y ATS (`money_files_ats/`). |
+| `scripts/packer.py` | Crea los cuatro paquetes `.scs` (motores + Money x20) con las carpetas de origen y los metadatos. |
+| `scripts/validate.py` | Comprueba los dos manifiestos, las carpetas de camiones, cada motor, los dos archivos de Money x20 y, con `--packages`, todos los `.scs`. |
 | `tests/test_mod.py` | Pruebas unitarias con `unittest` de la librería estándar. |
-| `mod_files/` | Código fuente de ETS2 (`def/vehicle/truck/<truck>/engine/*.sii`). |
-| `mod_files_ats/` | Código fuente de ATS (`def/vehicle/truck/<truck>/engine/*.sii`). |
-| `manifest.sii` | Metadatos del mod. `package_version` controla los nombres de los `.scs`. |
+| `mod_files/` | Código fuente de motores de ETS2 (`def/vehicle/truck/<truck>/engine/*.sii`). |
+| `mod_files_ats/` | Código fuente de motores de ATS (`def/vehicle/truck/<truck>/engine/*.sii`). |
+| `money_files/`, `money_files_ats/` | Código fuente de Money x20 (`def/economy_data.sii`). |
+| `money_templates/` | Plantillas originales de economía que usa `money_generator.py`. |
+| `money_mod/` | Manifiesto, descripción e icono de Money x20. |
+| `manifest.sii` | Metadatos del mod de motores. `package_version` controla los nombres de todos los `.scs`. |
 
 ## Comandos diarios
 
 ```bash
 # Regenerar todo
 python scripts/generator.py
+python scripts/money_generator.py
 
 # Ejecutar las pruebas
 python -m unittest discover -s tests -v
@@ -51,6 +56,18 @@ El validador devuelve código de salida `0` solo cuando pasan todas las comproba
 
 No edites los `.sii` generados a mano. El validador compara cada archivo con la plantilla y avisará de cualquier diferencia.
 
+## Actualizar el mod Money x20
+
+Los cinco valores multiplicados están en `MONEY_STOCK` dentro de `scripts/mod_spec.py`. Los archivos originales completos de economía están en `money_templates/`.
+
+1. Extrae `def/economy_data.sii` del nuevo `def.scs` de cada juego.
+2. Sustituye `money_templates/economy_data_ets2.sii` o `money_templates/economy_data_ats.sii` por el archivo original limpio.
+3. Actualiza `MONEY_STOCK` si SCS cambió algún valor original.
+4. Ejecuta `python scripts/money_generator.py`.
+5. Ejecuta las pruebas y el validador. Haz commit de plantillas, scripts y archivos regenerados juntos.
+
+No edites los archivos de `money_files*/` a mano. El validador los compara con la salida del generador.
+
 ## Añadir o quitar un camión compatible
 
 1. Añade o quita el nombre interno y el nombre visible en `ETS2_TRUCKS` o `ATS_TRUCKS` dentro de `scripts/mod_spec.py`.
@@ -74,7 +91,7 @@ No edites los `.sii` generados a mano. El validador compara cada archivo con la 
    git push origin v1.2
    ```
 
-6. El workflow `Pack and Release Mod` ejecuta pruebas, valida fuentes y paquetes, crea los dos `.scs` y publica una release de GitHub. El workflow busca `Power_Extreme_Engines_*.scs`, así que no hace falta tocarlo para nuevas versiones.
+6. El workflow `Pack and Release Mod` ejecuta pruebas, valida fuentes y paquetes, crea los cuatro `.scs` y publica una release de GitHub. El workflow busca `Power_Extreme_*.scs`, así que no hace falta tocarlo para nuevas versiones.
 
 ## Integración continua
 

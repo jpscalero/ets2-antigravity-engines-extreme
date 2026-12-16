@@ -6,8 +6,10 @@
 
 - Euro Truck Simulator 2 **o** American Truck Simulator, versión 1.58 o superior.
 - El paquete correcto para tu juego:
-  - ETS2: `Power_Extreme_Engines_ETS2_v1.1.scs`
-  - ATS: `Power_Extreme_Engines_ATS_v1.1.scs`
+  - Motores ETS2: `Power_Extreme_Engines_ETS2_v1.1.scs`
+  - Motores ATS: `Power_Extreme_Engines_ATS_v1.1.scs`
+  - Money x20 ETS2: `Power_Extreme_Money_x20_ETS2_v1.1.scs`
+  - Money x20 ATS: `Power_Extreme_Money_x20_ATS_v1.1.scs`
 
 ## Pasos
 
@@ -27,6 +29,18 @@
 
 Cada juego necesita solo su archivo `.scs`. No mezcles las carpetas de origen de ETS2 y ATS al crear el mod.
 
+### Mod Money x20
+
+**Power Extreme Money x20** es un mod complementario independiente. Se instala igual:
+
+1. Copia `Power_Extreme_Money_x20_ETS2_v1.1.scs` (ETS2) o `Power_Extreme_Money_x20_ATS_v1.1.scs` (ATS) en la carpeta `mod`.
+2. Abre el **Gestor de Mods** y activa **Power Extreme Money x20**.
+3. Confirma y carga el perfil. Los pagos del Mercado de fletes, Mercado de carga, Trabajos rápidos y conductores contratados se multiplican por 20.
+4. Usa solo un mod de economía a la vez. Si otro mod cambia `def/economy_data.sii`, deja este mod por encima o desactiva el otro.
+5. El mod Money no entra en conflicto con Power Extreme Engines. Puedes activar los dos.
+
+Detalles completos: [MONEY.es.md](MONEY.es.md).
+
 ### Solución de problemas
 
 | Problema | Qué revisar |
@@ -36,6 +50,7 @@ Cada juego necesita solo su archivo `.scs`. No mezcles las carpetas de origen de
 | Un camión no tiene motores MegaPower | Su nombre interno puede haber cambiado o es un camión moddeado. Abre un issue con el camión y tu `game.log.txt`. |
 | Conflictos con otros mods | Coloca este mod por encima de los mods que cambian los motores del mismo camión. |
 | Errores del juego | Abre `Documentos\<juego>\game.log.txt` y busca `Power Extreme` o `engine`. |
+| Los precios de Money x20 se ven normales | Comprueba que **Power Extreme Money x20** está activo, por encima de otros mods de economía, y recarga el perfil. Ver [MONEY.es.md](MONEY.es.md). |
 
 ### Desinstalar
 
@@ -43,4 +58,4 @@ Desactiva el mod en el **Gestor de Mods**, confirma, cierra el juego y borra el 
 
 ---
 
-Ver también: [Compatibilidad](COMPATIBILITY.es.md) · [Desarrollo](DEVELOPMENT.es.md) · [Wiki técnica](WIKI.es.md) · [Preguntas frecuentes en la wiki](https://github.com/jpscalero/power-extreme-engines/wiki/Preguntas-Frecuentes-ES)
+Ver también: [Compatibilidad](COMPATIBILITY.es.md) · [Money x20](MONEY.es.md) · [Desarrollo](DEVELOPMENT.es.md) · [Wiki técnica](WIKI.es.md) · [Preguntas frecuentes en la wiki](https://github.com/jpscalero/power-extreme-engines/wiki/Preguntas-Frecuentes-ES)
