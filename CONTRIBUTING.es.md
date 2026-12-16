@@ -1,4 +1,4 @@
-# Contribuir a Antigravity Engines
+# Contribuir a Power Extreme Engines
 
 [🇬🇧 English](CONTRIBUTING.md) · **🇪🇸 Español**
 
@@ -21,8 +21,8 @@ Gracias por querer contribuir. Esta guía explica cómo informar de problemas y 
 Solo necesitas Python 3.9+ y Git. No hace falta instalar librerías externas.
 
 ```bash
-git clone https://github.com/jpscalero/ets2-antigravity-engines-extreme.git
-cd ets2-antigravity-engines-extreme
+git clone https://github.com/jpscalero/power-extreme-engines.git
+cd power-extreme-engines
 python -m unittest discover -s tests -v
 python scripts/validate.py
 ```

@@ -6,7 +6,7 @@ El mod está pensado para los camiones nativos de SCS de **ETS2 v1.58+** y **ATS
 
 ## Euro Truck Simulator 2 — 26 camiones
 
-Paquete: `Antigravity_Extreme_Engines_ETS2_v1.1.scs` (15.574 archivos de motor).
+Paquete: `Power_Extreme_Engines_ETS2_v1.1.scs` (15.574 archivos de motor).
 
 | Marca | Camión | Carpeta interna | Carpeta de motores |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Paquete: `Antigravity_Extreme_Engines_ETS2_v1.1.scs` (15.574 archivos de motor).
 
 ## American Truck Simulator — 19 camiones
 
-Paquete: `Antigravity_Extreme_Engines_ATS_v1.1.scs` (11.381 archivos de motor).
+Paquete: `Power_Extreme_Engines_ATS_v1.1.scs` (11.381 archivos de motor).
 
 | Marca | Camión | Carpeta interna | Carpeta de motores |
 | --- | --- | --- | --- |

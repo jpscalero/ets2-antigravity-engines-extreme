@@ -6,7 +6,7 @@ The mod targets the native SCS trucks of **ETS2 v1.58+** and **ATS v1.58+**. Eac
 
 ## Euro Truck Simulator 2 — 26 trucks
 
-Package: `Antigravity_Extreme_Engines_ETS2_v1.1.scs` (15,574 engine files).
+Package: `Power_Extreme_Engines_ETS2_v1.1.scs` (15,574 engine files).
 
 | Brand | Truck | Internal folder | Engine folder |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Package: `Antigravity_Extreme_Engines_ETS2_v1.1.scs` (15,574 engine files).
 
 ## American Truck Simulator — 19 trucks
 
-Package: `Antigravity_Extreme_Engines_ATS_v1.1.scs` (11,381 engine files).
+Package: `Power_Extreme_Engines_ATS_v1.1.scs` (11,381 engine files).
 
 | Brand | Truck | Internal folder | Engine folder |
 | --- | --- | --- | --- |

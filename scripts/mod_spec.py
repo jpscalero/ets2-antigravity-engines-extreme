@@ -1,4 +1,4 @@
-"""Shared specification for the Antigravity Extreme Engines mod.
+"""Shared specification for the Power Extreme Engines mod.
 
 This module is the single source of truth for the engine template, truck
 lists, power range and package naming. The generator, packer, validator and
@@ -158,7 +158,7 @@ def engine_rel_path(truck, hp):
 
 def mod_filename(game, version):
     """Return the package filename for a game and mod version."""
-    return f"Antigravity_Extreme_Engines_{GAMES[game]['short']}_v{version}.scs"
+    return f"Power_Extreme_Engines_{GAMES[game]['short']}_v{version}.scs"
 
 
 def read_version(base_dir=REPO_ROOT):

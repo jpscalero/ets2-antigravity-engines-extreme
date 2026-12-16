@@ -5,7 +5,7 @@ import sys
 import zipfile
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-logger = logging.getLogger("Antigravity_Packer")
+logger = logging.getLogger("Power_Extreme_Engines_Packer")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)

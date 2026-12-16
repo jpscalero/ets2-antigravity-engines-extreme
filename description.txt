@@ -1,5 +1,5 @@
 [ENGLISH]
-Antigravity Extreme Engines v1.1
+Power Extreme Engines v1.1
 Professional High-Performance Engine Suite for ETS2 and ATS v1.58+
 
 Features:
@@ -13,7 +13,7 @@ Features:
 Developed by jpscalero.
 
 [SPANISH]
-Antigravity Extreme Engines v1.1
+Power Extreme Engines v1.1
 Suite de Motores Profesionales de Alto Rendimiento para ETS2 y ATS v1.58+
 
 Caracteristicas:

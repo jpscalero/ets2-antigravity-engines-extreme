@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Installation guide / Guía de instalación
-    url: https://github.com/jpscalero/ets2-antigravity-engines-extreme/blob/master/docs/INSTALL.md
+    url: https://github.com/jpscalero/power-extreme-engines/blob/master/docs/INSTALL.md
     about: Check the installation steps and troubleshooting first. / Revisa primero los pasos de instalación y la solución de problemas.
   - name: Compatibility list / Lista de compatibilidad
-    url: https://github.com/jpscalero/ets2-antigravity-engines-extreme/blob/master/docs/COMPATIBILITY.md
+    url: https://github.com/jpscalero/power-extreme-engines/blob/master/docs/COMPATIBILITY.md
     about: Supported trucks for ETS2 and ATS. / Camiones compatibles con ETS2 y ATS.
   - name: Wiki (English + Español)
-    url: https://github.com/jpscalero/ets2-antigravity-engines-extreme/wiki
+    url: https://github.com/jpscalero/power-extreme-engines/wiki
     about: Full documentation and FAQ in English and Spanish. / Documentación completa y preguntas frecuentes en inglés y español.

@@ -4,11 +4,11 @@
 
 [🇬🇧 English](README.md) · **🇪🇸 Español**
 
-[![Release](https://img.shields.io/github/v/release/jpscalero/ets2-antigravity-engines-extreme?sort=semver)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/releases)
-[![CI](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml/badge.svg)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jpscalero/power-extreme-engines?sort=semver)](https://github.com/jpscalero/power-extreme-engines/releases)
+[![CI](https://github.com/jpscalero/power-extreme-engines/actions/workflows/ci.yml/badge.svg)](https://github.com/jpscalero/power-extreme-engines/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
-[![Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-blue.svg)](https://github.com/jpscalero/ets2-antigravity-engines-extreme/wiki)
+[![Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-blue.svg)](https://github.com/jpscalero/power-extreme-engines/wiki)
 
 Suite de motores de alto rendimiento para **Euro Truck Simulator 2** y **American Truck Simulator** (v1.58+). Añade 599 motores por camión, de 100 HP a 30.000 HP en pasos de 50 HP.
 
@@ -18,10 +18,10 @@ Suite de motores de alto rendimiento para **Euro Truck Simulator 2** y **America
 
 | Juego | Paquete | Camiones | Motores | Carpeta de instalación |
 | --- | --- | ---: | ---: | --- |
-| Euro Truck Simulator 2 | `Antigravity_Extreme_Engines_ETS2_v1.1.scs` | 26 | 15.574 | `Documents/Euro Truck Simulator 2/mod` |
-| American Truck Simulator | `Antigravity_Extreme_Engines_ATS_v1.1.scs` | 19 | 11.381 | `Documents/American Truck Simulator/mod` |
+| Euro Truck Simulator 2 | `Power_Extreme_Engines_ETS2_v1.1.scs` | 26 | 15.574 | `Documents/Euro Truck Simulator 2/mod` |
+| American Truck Simulator | `Power_Extreme_Engines_ATS_v1.1.scs` | 19 | 11.381 | `Documents/American Truck Simulator/mod` |
 
-Descarga los paquetes en la [última release](https://github.com/jpscalero/ets2-antigravity-engines-extreme/releases) o créalos con los scripts.
+Descarga los paquetes en la [última release](https://github.com/jpscalero/power-extreme-engines/releases) o créalos con los scripts.
 
 ---
 
@@ -111,7 +111,7 @@ Consulta [docs/COMPATIBILITY.es.md](docs/COMPATIBILITY.es.md) para la tabla comp
 
 ## 📥 Instalación
 
-1. Descarga el archivo `.scs` de tu juego en la página de [Releases](https://github.com/jpscalero/ets2-antigravity-engines-extreme/releases).
+1. Descarga el archivo `.scs` de tu juego en la página de [Releases](https://github.com/jpscalero/power-extreme-engines/releases).
 2. Cópialo en la carpeta `mod` de tu juego:
    - **ETS2:** `Documents/Euro Truck Simulator 2/mod`
    - **ATS:** `Documents/American Truck Simulator/mod`
@@ -196,7 +196,7 @@ Más detalles: [docs/DEVELOPMENT.es.md](docs/DEVELOPMENT.es.md).
 
 ## 📚 Documentación / Documentation
 
-- [Wiki de GitHub](https://github.com/jpscalero/ets2-antigravity-engines-extreme/wiki) (English + Español)
+- [Wiki de GitHub](https://github.com/jpscalero/power-extreme-engines/wiki) (English + Español)
 - [Guía de instalación](docs/INSTALL.es.md) · [Installation guide](docs/INSTALL.md)
 - [Lista de compatibilidad](docs/COMPATIBILITY.es.md) · [Compatibility list](docs/COMPATIBILITY.md)
 - [Desarrollo y publicación](docs/DEVELOPMENT.es.md) · [Development and release workflow](docs/DEVELOPMENT.md)

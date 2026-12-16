@@ -38,6 +38,6 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            Antigravity_Extreme_Engines_*.scs
+            Power_Extreme_Engines_*.scs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

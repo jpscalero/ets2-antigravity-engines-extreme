@@ -1,4 +1,4 @@
-"""Validate the Antigravity Extreme Engines source trees and .scs packages."""
+"""Validate the Power Extreme Engines source trees and .scs packages."""
 
 import argparse
 import os
@@ -205,7 +205,7 @@ def validate_all(base_dir=BASE_DIR, games=None, packages=False):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Validate the Antigravity Extreme Engines sources and packages."
+        description="Validate the Power Extreme Engines sources and packages."
     )
     parser.add_argument(
         "--root",

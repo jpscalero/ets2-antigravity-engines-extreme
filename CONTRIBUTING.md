@@ -1,4 +1,4 @@
-# Contributing to Antigravity Engines
+# Contributing to Power Extreme Engines
 
 **🇬🇧 English** · [🇪🇸 Español](CONTRIBUTING.es.md)
 
@@ -21,8 +21,8 @@ Thank you for considering a contribution! This guide explains how to report prob
 You only need Python 3.9+ and Git. No external packages are required.
 
 ```bash
-git clone https://github.com/jpscalero/ets2-antigravity-engines-extreme.git
-cd ets2-antigravity-engines-extreme
+git clone https://github.com/jpscalero/power-extreme-engines.git
+cd power-extreme-engines
 python -m unittest discover -s tests -v
 python scripts/validate.py
 ```

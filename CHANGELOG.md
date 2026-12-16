@@ -36,7 +36,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [1.0.0] - 2026-04-30
 ### Added
-- Initial release of Antigravity Extreme Engines.
+- Initial release of Power Extreme Engines.
 - 599 custom engines for all native trucks.
 - HP range: 100 HP to 30,000 HP.
 - Custom torque curves for physics stability.

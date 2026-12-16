@@ -70,11 +70,11 @@ No edites los `.sii` generados a mano. El validador compara cada archivo con la 
 5. Crea y sube un tag anotado, por ejemplo:
 
    ```bash
-   git tag -a v1.2 -m "Antigravity Extreme Engines v1.2"
+   git tag -a v1.2 -m "Power Extreme Engines v1.2"
    git push origin v1.2
    ```
 
-6. El workflow `Pack and Release Mod` ejecuta pruebas, valida fuentes y paquetes, crea los dos `.scs` y publica una release de GitHub. El workflow busca `Antigravity_Extreme_Engines_*.scs`, así que no hace falta tocarlo para nuevas versiones.
+6. El workflow `Pack and Release Mod` ejecuta pruebas, valida fuentes y paquetes, crea los dos `.scs` y publica una release de GitHub. El workflow busca `Power_Extreme_Engines_*.scs`, así que no hace falta tocarlo para nuevas versiones.
 
 ## Integración continua
 

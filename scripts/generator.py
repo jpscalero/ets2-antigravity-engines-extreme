@@ -4,7 +4,7 @@ import os
 import sys
 
 # ==========================================
-# ANTIGRAVITY ENGINE SYSTEMS - GENERATOR V1.1
+# POWER EXTREME ENGINES - GENERATOR V1.1
 # ==========================================
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +13,7 @@ sys.path.insert(0, SCRIPT_DIR)
 import mod_spec  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-logger = logging.getLogger("Antigravity_Engine_Generator")
+logger = logging.getLogger("Power_Extreme_Engines_Generator")
 
 BASE_DIR = mod_spec.REPO_ROOT
 
@@ -46,7 +46,7 @@ def generate_game(game, base_dir=BASE_DIR):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate Antigravity Extreme Engines mod files."
+        description="Generate Power Extreme Engines mod files."
     )
     parser.add_argument(
         "--game",

@@ -38,7 +38,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el p
 
 ## [1.0.0] - 2026-04-30
 ### Añadido
-- Primera versión de Antigravity Extreme Engines.
+- Primera versión de Power Extreme Engines.
 - 599 motores personalizados para todos los camiones nativos.
 - Rango: de 100 HP a 30.000 HP.
 - Curvas de par personalizadas para estabilidad física.
