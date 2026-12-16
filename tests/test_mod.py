@@ -138,8 +138,8 @@ class TestGenerator(unittest.TestCase):
                 "engine",
                 "eng_30000.sii",
             )
-            with open(sample, encoding="utf-8", newline="") as f:
-                generated = f.read()
+            with open(sample, encoding="utf-8") as f:
+                generated = f.read().replace("\r\n", "\n")
             committed = os.path.join(
                 REPO_ROOT,
                 "mod_files_ats",
@@ -150,8 +150,8 @@ class TestGenerator(unittest.TestCase):
                 "engine",
                 "eng_30000.sii",
             )
-            with open(committed, encoding="utf-8", newline="") as f:
-                expected = f.read()
+            with open(committed, encoding="utf-8") as f:
+                expected = f.read().replace("\r\n", "\n")
             self.assertEqual(generated, expected)
 
 

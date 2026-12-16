@@ -33,7 +33,8 @@ def generate_game(game, base_dir=BASE_DIR):
         for hp in mod_spec.horsepowers():
             content = mod_spec.render_engine(truck_name, hp)
             file_path = os.path.join(target_dir, f"eng_{hp}.sii")
-            with open(file_path, "w", encoding="utf-8", newline="\r\n") as f:
+            # Always write LF; .gitattributes enforces LF on every platform
+            with open(file_path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(content)
             total_files += 1
 

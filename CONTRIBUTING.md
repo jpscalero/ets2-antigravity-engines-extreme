@@ -47,7 +47,7 @@ python scripts/validate.py
 
 - Python: 4 spaces, clear names, no third-party dependencies.
 - Keep `scripts/mod_spec.py` as the single source of truth.
-- Keep engine files with CRLF line endings (the generator does this).
+- Let the generator write the engine files. Line endings are handled by `.gitattributes`.
 - Update `CHANGELOG.md` for user-visible changes.
 
 ## Compatibility
