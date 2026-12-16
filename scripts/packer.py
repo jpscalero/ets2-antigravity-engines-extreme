@@ -49,7 +49,7 @@ def pack_mod(source_dir, mod_name, base_dir=BASE_DIR, output_dir=None):
 
 
 def pack_money_mod(source_dir, mod_name, base_dir=BASE_DIR, output_dir=None):
-    """Pack one Money x28 source folder with its metadata into a .scs archive."""
+    """Pack one Money x44.8 source folder with its metadata into a .scs archive."""
     output_dir = output_dir or base_dir
     source_path = os.path.join(base_dir, source_dir)
     meta_path = os.path.join(base_dir, mod_spec.MONEY_META_DIR)
@@ -81,7 +81,7 @@ def pack_money_mod(source_dir, mod_name, base_dir=BASE_DIR, output_dir=None):
 
 
 def pack_money_all(base_dir=BASE_DIR, output_dir=None):
-    """Pack both Money x28 packages. Return a list of output paths."""
+    """Pack both Money x44.8 packages. Return a list of output paths."""
     version = mod_spec.read_version(base_dir)
     outputs = []
     for game, game_data in mod_spec.MONEY_GAMES.items():
@@ -112,7 +112,7 @@ def pack_all(base_dir=BASE_DIR, output_dir=None):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Build the ETS2 and ATS .scs packages (engine and Money x28 mods)."
+        description="Build the ETS2 and ATS .scs packages (engine and Money x44.8 mods)."
     )
     parser.add_argument(
         "--output-dir",

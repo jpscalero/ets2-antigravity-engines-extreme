@@ -8,8 +8,8 @@
 - The correct package for your game:
   - ETS2 engines: `Power_Extreme_Engines_ETS2_v1.1.scs`
   - ATS engines: `Power_Extreme_Engines_ATS_v1.1.scs`
-  - ETS2 Money x28: `Power_Extreme_Money_x28_ETS2_v1.1.scs`
-  - ATS Money x28: `Power_Extreme_Money_x28_ATS_v1.1.scs`
+  - ETS2 Money x44.8: `Power_Extreme_Money_x44.8_ETS2_v1.1.scs`
+  - ATS Money x44.8: `Power_Extreme_Money_x44.8_ATS_v1.1.scs`
 
 ## Steps
 
@@ -29,13 +29,13 @@
 
 Each game only needs its own `.scs` file. Do not mix ETS2 and ATS source folders when you build the mod.
 
-### Money x28 mod
+### Money x44.8 mod
 
-**Power Extreme Money x28** is a separate companion mod. It is installed in the same way:
+**Power Extreme Money x44.8** is a separate companion mod. It is installed in the same way:
 
-1. Copy `Power_Extreme_Money_x28_ETS2_v1.1.scs` (ETS2) or `Power_Extreme_Money_x28_ATS_v1.1.scs` (ATS) into the `mod` folder.
-2. Open **Mod Manager** and activate **Power Extreme Money x28**.
-3. Confirm and load the profile. Job payments in Freight Market, Cargo Market, Quick Jobs and hired drivers are multiplied by 28.
+1. Copy `Power_Extreme_Money_x44.8_ETS2_v1.1.scs` (ETS2) or `Power_Extreme_Money_x44.8_ATS_v1.1.scs` (ATS) into the `mod` folder.
+2. Open **Mod Manager** and activate **Power Extreme Money x44.8**.
+3. Confirm and load the profile. Job payments in Freight Market, Cargo Market, Quick Jobs and hired drivers are multiplied by 44.8.
 4. Use only one economy mod at a time. If another mod changes `def/economy_data.sii`, keep this mod above it or deactivate the other one.
 5. The Money mod does not conflict with Power Extreme Engines. You can activate both.
 
@@ -50,7 +50,7 @@ Full details: [MONEY.md](MONEY.md).
 | A truck has no MegaPower engines | Its internal name may have changed or it may be a modded truck. Open an issue with the truck name and your `game.log.txt`. |
 | Other mods conflict | Put this mod above mods that change the same truck engine files. |
 | Game errors | Open `Documents\<game>\game.log.txt` and search for `Power Extreme` or `engine`. |
-| Money x28 prices look normal | Check that **Power Extreme Money x28** is active, above other economy mods, and reload the profile. See [MONEY.md](MONEY.md). |
+| Money x44.8 prices look normal | Check that **Power Extreme Money x44.8** is active, above other economy mods, and reload the profile. See [MONEY.md](MONEY.md). |
 
 ### Uninstall
 
@@ -58,4 +58,4 @@ Open **Mod Manager**, deactivate the mod, confirm, close the game and delete the
 
 ---
 
-See also: [Compatibility](COMPATIBILITY.md) · [Money x28](MONEY.md) · [Development](DEVELOPMENT.md) · [Technical wiki](WIKI.md) · [FAQ on the wiki](https://github.com/jpscalero/power-extreme-engines/wiki/FAQ)
+See also: [Compatibility](COMPATIBILITY.md) · [Money x44.8](MONEY.md) · [Development](DEVELOPMENT.md) · [Technical wiki](WIKI.md) · [FAQ on the wiki](https://github.com/jpscalero/power-extreme-engines/wiki/FAQ)

@@ -13,15 +13,15 @@
 | --- | --- |
 | `scripts/mod_spec.py` | Single source of truth: truck lists, power range, torque ratio, template, package names. |
 | `scripts/generator.py` | Writes all engine `.sii` files for ETS2 (`mod_files/`) and ATS (`mod_files_ats/`). |
-| `scripts/money_generator.py` | Writes the Money x28 `def/economy_data.sii` files for ETS2 (`money_files/`) and ATS (`money_files_ats/`). |
-| `scripts/packer.py` | Builds all four `.scs` packages (engines + Money x28) from the source folders and metadata files. |
-| `scripts/validate.py` | Checks both manifests, the truck folders, every engine file, both Money x28 files and, with `--packages`, all `.scs` archives. |
+| `scripts/money_generator.py` | Writes the Money x44.8 `def/economy_data.sii` files for ETS2 (`money_files/`) and ATS (`money_files_ats/`). |
+| `scripts/packer.py` | Builds all four `.scs` packages (engines + Money x44.8) from the source folders and metadata files. |
+| `scripts/validate.py` | Checks both manifests, the truck folders, every engine file, both Money x44.8 files and, with `--packages`, all `.scs` archives. |
 | `tests/test_mod.py` | Unit tests using the standard library `unittest`. |
 | `mod_files/` | ETS2 engine source tree (`def/vehicle/truck/<truck>/engine/*.sii`). |
 | `mod_files_ats/` | ATS engine source tree (`def/vehicle/truck/<truck>/engine/*.sii`). |
-| `money_files/`, `money_files_ats/` | Money x28 source trees (`def/economy_data.sii`). |
+| `money_files/`, `money_files_ats/` | Money x44.8 source trees (`def/economy_data.sii`). |
 | `money_templates/` | Stock economy templates used by `money_generator.py`. |
-| `money_mod/` | Money x28 manifest, description and icon. |
+| `money_mod/` | Money x44.8 manifest, description and icon. |
 | `manifest.sii` | Engine mod metadata. `package_version` controls all `.scs` file names. |
 
 ## Daily commands
@@ -56,7 +56,7 @@ The validator returns exit code `0` only when every check passes. GitHub Actions
 
 Do not edit the generated `.sii` files by hand. The validator compares every file with the template and will report a mismatch.
 
-## Updating the Money x28 mod
+## Updating the Money x44.8 mod
 
 The five multiplied values are defined in `MONEY_STOCK` inside `scripts/mod_spec.py`. The complete stock economy files live in `money_templates/`.
 

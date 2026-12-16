@@ -1,8 +1,8 @@
-# 💰 Power Extreme Money x28
+# 💰 Power Extreme Money x44.8
 
 [🇬🇧 English](MONEY.md) · **🇪🇸 Español**
 
-Power Extreme Money x28 es un mod complementario para **Euro Truck Simulator 2** y **American Truck Simulator** (v1.58+). Multiplica por **28** las ganancias de los trabajos y mantiene igual el resto de la economía. El multiplicador x28 es un 40 % más que la versión x20 anterior.
+Power Extreme Money x44.8 es un mod complementario para **Euro Truck Simulator 2** y **American Truck Simulator** (v1.58+). Multiplica por **44,8** las ganancias de los trabajos y mantiene igual el resto de la economía. El multiplicador x44.8 es un 60 % más que la versión x28 anterior.
 
 ---
 
@@ -10,8 +10,8 @@ Power Extreme Money x28 es un mod complementario para **Euro Truck Simulator 2**
 
 | Juego | Paquete | Carpeta de instalación |
 | --- | --- | --- |
-| Euro Truck Simulator 2 | `Power_Extreme_Money_x28_ETS2_v1.1.scs` | `Documents/Euro Truck Simulator 2/mod` |
-| American Truck Simulator | `Power_Extreme_Money_x28_ATS_v1.1.scs` | `Documents/American Truck Simulator/mod` |
+| Euro Truck Simulator 2 | `Power_Extreme_Money_x44.8_ETS2_v1.1.scs` | `Documents/Euro Truck Simulator 2/mod` |
+| American Truck Simulator | `Power_Extreme_Money_x44.8_ATS_v1.1.scs` | `Documents/American Truck Simulator/mod` |
 
 Descárgalos en la [última release](https://github.com/jpscalero/power-extreme-engines/releases) o créalos con los scripts.
 
@@ -19,24 +19,24 @@ Descárgalos en la [última release](https://github.com/jpscalero/power-extreme-
 
 ## ✨ Qué cambia el mod
 
-El mod reemplaza `def/economy_data.sii` con el archivo de economía nativo del juego. Solo estos cinco valores de ingreso se multiplican por 28:
+El mod reemplaza `def/economy_data.sii` con el archivo de economía nativo del juego. Solo estos cinco valores de ingreso se multiplican por 44,8:
 
-| Campo | Qué paga | ETS2 original | ETS2 x28 | ATS original | ATS x28 |
+| Campo | Qué paga | ETS2 original | ETS2 x44.8 | ATS original | ATS x44.8 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `fixed_revenue` | Parte fija de cada trabajo | 600 | 16.800 | 600 | 16.800 |
-| `revenue_coef_per_km` | Mercado de fletes y trabajos online/externos | 0,9 | 25,2 | 0,9 | 25,2 |
-| `cargo_market_revenue_coef_per_km` | Mercado de carga (tráiler propio) | 1,0 | 28,0 | 1,0 | 28,0 |
-| `driver_revenue_coef_per_km` | Trabajos rápidos y conductores contratados (fletes/rápidos) | 0,67 | 18,76 | 0,67 | 18,76 |
-| `driver_cargo_market_revenue_coef_per_km` | Conductores contratados (mercado de carga) | 0,70 | 19,6 | 0,77 | 21,56 |
+| `fixed_revenue` | Parte fija de cada trabajo | 600 | 26.880 | 600 | 26.880 |
+| `revenue_coef_per_km` | Mercado de fletes y trabajos online/externos | 0,9 | 40,32 | 0,9 | 40,32 |
+| `cargo_market_revenue_coef_per_km` | Mercado de carga (tráiler propio) | 1,0 | 44,8 | 1,0 | 44,8 |
+| `driver_revenue_coef_per_km` | Trabajos rápidos y conductores contratados (fletes/rápidos) | 0,67 | 30,016 | 0,67 | 30,016 |
+| `driver_cargo_market_revenue_coef_per_km` | Conductores contratados (mercado de carga) | 0,70 | 31,36 | 0,77 | 34,496 |
 
 El resto del archivo de economía es idéntico al archivo original de cada juego (moneda, zona horaria, combustible, multas, experiencia, ventanas de entrega, garajes, préstamos, etc.).
 
 ### Trabajos incluidos
 
-- **Mercado de fletes:** pago por km x28 y parte fija x28.
-- **Mercado de carga (tráiler propio):** pago por km x28 y parte fija x28.
-- **Trabajos rápidos:** pago por km x28 y parte fija x28.
-- **Conductores contratados:** coeficiente de ingreso x28 para trabajos tipo flete y de mercado de carga.
+- **Mercado de fletes:** pago por km x44.8 y parte fija x44.8.
+- **Mercado de carga (tráiler propio):** pago por km x44.8 y parte fija x44.8.
+- **Trabajos rápidos:** pago por km x44.8 y parte fija x44.8.
+- **Conductores contratados:** coeficiente de ingreso x44.8 para trabajos tipo flete y de mercado de carga.
 
 ### Qué NO cambia el mod
 
@@ -45,9 +45,9 @@ El resto del archivo de economía es idéntico al archivo original de cada juego
 - Precios de camiones, tráilers, garajes o mejoras; préstamos e intereses.
 - Experiencia, bonos de habilidad, bono por nivel ni bonos de aparcamiento.
 - Dinero inicial, mapa, cargas, camiones, tráilers ni empresas.
-- Los gastos no se multiplican. Solo se multiplican los ingresos por 28.
+- Los gastos no se multiplican. Solo se multiplican los ingresos por 44,8.
 
-Así el multiplicador es exacto: un trabajo que sin el mod paga X, con el mod paga 28 × X.
+Así el multiplicador es exacto: un trabajo que sin el mod paga X, con el mod paga 44,8 × X.
 
 ---
 
@@ -58,13 +58,13 @@ Así el multiplicador es exacto: un trabajo que sin el mod paga X, con el mod pa
    - ETS2: `Documents\Euro Truck Simulator 2\mod`
    - ATS: `Documents\American Truck Simulator\mod`
 3. Inicia el juego y abre el **Gestor de Mods**.
-4. Busca **Power Extreme Money x28** y pásalo a la lista de mods activos de la derecha.
+4. Busca **Power Extreme Money x44.8** y pásalo a la lista de mods activos de la derecha.
 5. Confirma los cambios y carga tu perfil.
-6. Abre el mercado de trabajo o el Mercado de fletes. Los precios ya muestran el valor x28.
+6. Abre el mercado de trabajo o el Mercado de fletes. Los precios ya muestran el valor x44.8.
 
 ### Notas importantes
 
-- **Usa solo un mod de economía a la vez.** ETS2 y ATS cargan un solo archivo `def/economy_data.sii`. Si otro mod de economía está activo, coloca **Power Extreme Money x28** por encima. No combines dos multiplicadores.
+- **Usa solo un mod de economía a la vez.** ETS2 y ATS cargan un solo archivo `def/economy_data.sii`. Si otro mod de economía está activo, coloca **Power Extreme Money x44.8** por encima. No combines dos multiplicadores.
 - **No requiere DLC.** El mod solo usa datos de economía del juego base.
 - **Seguro para perfiles existentes.** No modifica partidas guardadas ni archivos de perfil.
 - Las ofertas que ya están en el mercado actualizan su precio al cargar el mod.
@@ -90,13 +90,13 @@ python scripts/money_generator.py
 # Ejecutar todas las pruebas unitarias
 python -m unittest discover -s tests -v
 
-# Validar el código fuente (motores + Money x28)
+# Validar el código fuente (motores + Money x44.8)
 python scripts/validate.py
 
-# Crear los cuatro paquetes .scs (motores + Money x28)
+# Crear los cuatro paquetes .scs (motores + Money x44.8)
 python scripts/packer.py
 
-# Crear solo los dos paquetes de Money x28
+# Crear solo los dos paquetes de Money x44.8
 python scripts/packer.py --mod money
 
 # Validar los paquetes creados
@@ -118,12 +118,12 @@ Actualizar tras un parche del juego:
 | --- | --- |
 | `money_templates/economy_data_ets2.sii` | Plantilla de economía original de ETS2 |
 | `money_templates/economy_data_ats.sii` | Plantilla de economía original de ATS (extraída de `def.scs` de ATS 1.58) |
-| `money_files/def/economy_data.sii` | Archivo del mod para ETS2 (x28) |
-| `money_files_ats/def/economy_data.sii` | Archivo del mod para ATS (x28) |
+| `money_files/def/economy_data.sii` | Archivo del mod para ETS2 (x44.8) |
+| `money_files_ats/def/economy_data.sii` | Archivo del mod para ATS (x44.8) |
 | `money_mod/manifest.sii` | Metadatos del mod (`category[]: "other"`, versión 1.1) |
 | `money_mod/description.txt` | Descripción dentro del juego (EN/ES) |
 | `money_mod/mod_icon.jpg` | Icono del mod (JPEG 276x162) |
-| `scripts/money_generator.py` | Aplica el multiplicador x28 a las plantillas originales |
+| `scripts/money_generator.py` | Aplica el multiplicador x44.8 a las plantillas originales |
 
 ---
 

@@ -92,8 +92,8 @@ GAMES = {
     },
 }
 
-# Money x28 mod
-MONEY_MULTIPLIER = 28
+# Money x44.8 mod
+MONEY_MULTIPLIER = Decimal("44.8")
 MONEY_META_DIR = "money_mod"
 MONEY_ROOT_FILES = ("manifest.sii", "description.txt", "mod_icon.jpg")
 MONEY_ECONOMY_REL_PATH = "def/economy_data.sii"
@@ -206,8 +206,8 @@ def mod_filename(game, version):
 
 
 def money_mod_filename(game, version):
-    """Return the Money x28 package filename for a game and mod version."""
-    return f"Power_Extreme_Money_x28_{MONEY_GAMES[game]['short']}_v{version}.scs"
+    """Return the Money x44.8 package filename for a game and mod version."""
+    return f"Power_Extreme_Money_x44.8_{MONEY_GAMES[game]['short']}_v{version}.scs"
 
 
 def scaled_value(stock_token):

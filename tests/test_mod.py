@@ -204,23 +204,23 @@ class TestGenerator(unittest.TestCase):
 
 class TestMoney(unittest.TestCase):
     def test_money_values_scaled(self):
-        self.assertEqual(mod_spec.scaled_value("600"), "16800")
-        self.assertEqual(mod_spec.scaled_value("0.9"), "25.2")
-        self.assertEqual(mod_spec.scaled_value("1.0"), "28.0")
-        self.assertEqual(mod_spec.scaled_value("0.67"), "18.76")
-        self.assertEqual(mod_spec.scaled_value("0.70"), "19.6")
-        self.assertEqual(mod_spec.scaled_value("0.77"), "21.56")
+        self.assertEqual(mod_spec.scaled_value("600"), "26880")
+        self.assertEqual(mod_spec.scaled_value("0.9"), "40.32")
+        self.assertEqual(mod_spec.scaled_value("1.0"), "44.8")
+        self.assertEqual(mod_spec.scaled_value("0.67"), "30.016")
+        self.assertEqual(mod_spec.scaled_value("0.70"), "31.36")
+        self.assertEqual(mod_spec.scaled_value("0.77"), "34.496")
         self.assertEqual(
             mod_spec.expected_money_values("ets2")[
                 "driver_cargo_market_revenue_coef_per_km"
             ],
-            "19.6",
+            "31.36",
         )
         self.assertEqual(
             mod_spec.expected_money_values("ats")[
                 "driver_cargo_market_revenue_coef_per_km"
             ],
-            "21.56",
+            "34.496",
         )
 
     def test_money_templates_stock(self):
@@ -281,7 +281,7 @@ class TestMoney(unittest.TestCase):
         template_text = money_generator.read_template("ats", base_dir=REPO_ROOT)
         text = money_generator.render_economy(template_text, "ats")
         tampered = text.replace(
-            "revenue_coef_per_km: 25.2", "revenue_coef_per_km: 9.0"
+            "revenue_coef_per_km: 40.32", "revenue_coef_per_km: 9.0"
         )
         errors = validate.check_money_content("ats", tampered, template_text)
         self.assertTrue(errors)
@@ -295,7 +295,7 @@ class TestMoney(unittest.TestCase):
             for game, path in zip(mod_spec.MONEY_GAMES, outputs):
                 self.assertTrue(os.path.isfile(path))
                 self.assertTrue(
-                    os.path.basename(path).startswith("Power_Extreme_Money_x28_")
+                    os.path.basename(path).startswith("Power_Extreme_Money_x44.8_")
                 )
                 errors, stats = validate.validate_money_package(
                     path, game, version, REPO_ROOT

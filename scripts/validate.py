@@ -144,7 +144,7 @@ def money_template_errors(base_dir, game):
 
 
 def check_money_content(game, text, template_text):
-    """Compare one economy_data.sii with the expected x28 output. Return errors."""
+    """Compare one economy_data.sii with the expected x44.8 output. Return errors."""
     errors = []
     normalized = text.replace("\r\n", "\n").replace("\r", "\n")
     if not normalized.endswith("\n"):
@@ -174,7 +174,7 @@ def check_money_content(game, text, template_text):
 
 
 def validate_money_source(base_dir, game):
-    """Validate the Money x28 template and source tree for one game."""
+    """Validate the Money x44.8 template and source tree for one game."""
     errors = money_template_errors(base_dir, game)
     source_dir = mod_spec.MONEY_GAMES[game]["source_dir"]
     root = os.path.join(base_dir, source_dir)
@@ -209,7 +209,7 @@ def validate_money_source(base_dir, game):
 
 
 def validate_money_metadata(base_dir, version):
-    """Validate the Money x28 manifest and metadata files. Return errors."""
+    """Validate the Money x44.8 manifest and metadata files. Return errors."""
     errors = []
     meta_dir = os.path.join(base_dir, mod_spec.MONEY_META_DIR)
     manifest_path = os.path.join(meta_dir, "manifest.sii")
@@ -432,7 +432,7 @@ def validate_package(package_path, game, version):
 
 
 def validate_money_package(package_path, game, version, base_dir=BASE_DIR):
-    """Validate one built Money x28 .scs archive. Return (errors, stats)."""
+    """Validate one built Money x44.8 .scs archive. Return (errors, stats)."""
     errors = []
     label = os.path.basename(package_path)
     if not os.path.isfile(package_path):

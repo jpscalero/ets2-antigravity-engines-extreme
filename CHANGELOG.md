@@ -9,9 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
-- Power Extreme Money x28 companion mod for ETS2 and ATS: multiplies job income by 28 with the native economy file and only five changed values.
-- Money x28 tooling: `scripts/money_generator.py`, stock templates in `money_templates/`, metadata in `money_mod/`, packer and validator support, package files `Power_Extreme_Money_x28_ETS2_v1.1.scs` and `Power_Extreme_Money_x28_ATS_v1.1.scs`.
-- Documentation for the Money x28 mod: `docs/MONEY.md` and `docs/MONEY.es.md`.
+- Power Extreme Money x44.8 companion mod for ETS2 and ATS: multiplies job income by 44.8 with the native economy file and only five changed values.
+- Money x44.8 tooling: `scripts/money_generator.py`, stock templates in `money_templates/`, metadata in `money_mod/`, packer and validator support, package files `Power_Extreme_Money_x44.8_ETS2_v1.1.scs` and `Power_Extreme_Money_x44.8_ATS_v1.1.scs`.
+- Documentation for the Money x44.8 mod: `docs/MONEY.md` and `docs/MONEY.es.md`.
 - Shared specification module (`scripts/mod_spec.py`) as the single source of truth for trucks, power range and the engine template.
 - Validator (`scripts/validate.py`) for manifest, source trees and built `.scs` packages.
 - Unit test suite (`tests/test_mod.py`) using the standard library `unittest`.
@@ -20,7 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Documentation: installation guide, compatibility tables, development and release guide.
 
 ### Changed
-- Money mod multiplier raised by 40% from x20 to x28: same five income values, with x28 as the new default.
+- Money mod multiplier raised by 40% from x20 to x28 and then by 60% to x44.8: same five income values, with x44.8 as the new default.
 - Packer reads the package version from `manifest.sii` and accepts `--output-dir`.
 - Release workflow now runs tests and validation before publishing and uses a package wildcard.
 - Contributing and security policies updated for ETS2 + ATS.
