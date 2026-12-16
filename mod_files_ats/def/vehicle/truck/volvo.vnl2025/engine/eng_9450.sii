@@ -29,6 +29,6 @@ accessory_engine_data : eng_9450.volvo.vnl2025.engine
 	engine_brake: 2.0
 	resistance_torque: 250
 
-	@include "sound.sui"
+@include "sound.sui"
 }
 }

@@ -35,11 +35,23 @@ class TestSpec(unittest.TestCase):
             "accessory_engine_data : eng_30000.kenworth.w900.engine", text
         )
         self.assertIn("torque: 144000", text)
-        self.assertIn('@include "sound.sui"', text)
+        self.assertIn('\n@include "sound.sui"\n', text)
+        for line in text.splitlines():
+            if line.lstrip().startswith("@include"):
+                self.assertTrue(
+                    line.startswith("@"), "@include must start at column 0"
+                )
         self.assertEqual(text.count("{"), text.count("}"))
 
     def test_manifest_version(self):
         self.assertEqual(mod_spec.read_version(REPO_ROOT), "1.1")
+
+    def test_manifest_metadata(self):
+        with open(os.path.join(REPO_ROOT, "manifest.sii"), encoding="utf-8") as f:
+            manifest = f.read()
+        self.assertIn('category[]: "tuning_parts"', manifest)
+        self.assertIn('icon: "mod_icon.jpg"', manifest)
+        self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, "mod_icon.jpg")))
 
 
 class TestRepository(unittest.TestCase):
@@ -98,7 +110,14 @@ class TestValidation(unittest.TestCase):
 
     def test_detects_missing_sound_include(self):
         text = mod_spec.render_engine("daf.xf", 100).replace(
-            '\t@include "sound.sui"\n', ""
+            '\n@include "sound.sui"\n', "\n"
+        )
+        errors = validate.check_engine_content("daf.xf", 100, text)
+        self.assertTrue(errors)
+
+    def test_detects_indented_sound_include(self):
+        text = mod_spec.render_engine("daf.xf", 100).replace(
+            '\n@include "sound.sui"\n', '\n\t@include "sound.sui"\n'
         )
         errors = validate.check_engine_content("daf.xf", 100, text)
         self.assertTrue(errors)
@@ -132,7 +151,7 @@ class TestPackaging(unittest.TestCase):
             ets2_pkg, ats_pkg = outputs
             with zipfile.ZipFile(ets2_pkg) as zipf:
                 names = zipf.namelist()
-                for required in ("manifest.sii", "description.txt", "mod_icon.png"):
+                for required in ("manifest.sii", "description.txt", "mod_icon.jpg"):
                     self.assertIn(required, names)
                 self.assertIn(
                     "def/vehicle/truck/daf.xf/engine/eng_100.sii", names

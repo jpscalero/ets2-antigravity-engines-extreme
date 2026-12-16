@@ -189,7 +189,7 @@ Más detalles: [docs/DEVELOPMENT.es.md](docs/DEVELOPMENT.es.md).
 ├── SECURITY.md / SECURITY.es.md
 ├── manifest.sii                 # Versión y metadatos del paquete
 ├── description.txt              # Descripción del juego (EN/ES)
-└── mod_icon.png
+└── mod_icon.jpg
 ```
 
 ---

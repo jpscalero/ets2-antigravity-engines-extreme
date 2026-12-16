@@ -29,6 +29,6 @@ accessory_engine_data : eng_1150.intnational.lt.engine
 	engine_brake: 2.0
 	resistance_torque: 250
 
-	@include "sound.sui"
+@include "sound.sui"
 }
 }

@@ -3,6 +3,7 @@
 import argparse
 import os
 import re
+import struct
 import sys
 import zipfile
 
@@ -12,6 +13,88 @@ sys.path.insert(0, SCRIPT_DIR)
 import mod_spec  # noqa: E402
 
 BASE_DIR = mod_spec.REPO_ROOT
+
+# Valid values from the SCS Modding Wiki (Mod manager -> Categories to use)
+VALID_CATEGORIES = {
+    "truck",
+    "trailer",
+    "interior",
+    "tuning_parts",
+    "ai_traffic",
+    "sound",
+    "paint_job",
+    "cargo_pack",
+    "map",
+    "ui",
+    "weather_setup",
+    "physics",
+    "graphics",
+    "models",
+    "movers",
+    "walkers",
+    "prefabs",
+    "other",
+}
+ICON_SIZE = (276, 162)
+
+
+def jpeg_dimensions(data):
+    """Return (width, height) from JPEG bytes, or None if not a JPEG."""
+    if len(data) < 4 or data[0:2] != b"\xff\xd8":
+        return None
+    i = 2
+    size = len(data)
+    while i + 3 < size:
+        if data[i] != 0xFF:
+            return None
+        marker = data[i + 1]
+        if marker in (0xD9, 0xDA):
+            break
+        if marker == 0x01 or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        seg_len = struct.unpack(">H", data[i + 2 : i + 4])[0]
+        if seg_len < 2:
+            return None
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            if i + 9 > size:
+                return None
+            height, width = struct.unpack(">HH", data[i + 5 : i + 9])
+            return (width, height)
+        i += 2 + seg_len
+    return None
+
+
+def category_errors(text, label):
+    """Check manifest category entries. Return errors."""
+    errors = []
+    categories = re.findall(r'category\[\]:\s*"([^"]+)"', text)
+    if not categories:
+        errors.append(f"{label}: category is missing")
+    elif len(categories) > 2:
+        errors.append(f"{label}: more than two categories are not allowed")
+    for category in categories:
+        if category not in VALID_CATEGORIES:
+            errors.append(f'{label}: invalid category "{category}"')
+    return errors
+
+
+def icon_errors(data, name=mod_spec.ICON_FILE):
+    """Check icon format, size and dimensions required by the Mod Manager."""
+    errors = []
+    if not name.lower().endswith(".jpg"):
+        errors.append(f"{name}: icon must be a .jpg file")
+    if len(data) > 1024 * 1024:
+        errors.append(f"{name}: icon is larger than 1 MB")
+    dimensions = jpeg_dimensions(data)
+    if dimensions is None:
+        errors.append(f"{name}: icon is not a valid JPEG file")
+    elif dimensions != ICON_SIZE:
+        errors.append(
+            f"{name}: icon is {dimensions[0]}x{dimensions[1]},"
+            f" expected {ICON_SIZE[0]}x{ICON_SIZE[1]}"
+        )
+    return errors
 
 
 def validate_manifest(base_dir=BASE_DIR):
@@ -33,11 +116,18 @@ def validate_manifest(base_dir=BASE_DIR):
         if not re.search(rf"{field}:\s*\"[^\"]+\"", text):
             errors.append(f"manifest.sii: {field} is missing")
 
+    errors.extend(category_errors(text, "manifest.sii"))
+
     for referenced in (mod_spec.ICON_FILE, mod_spec.DESCRIPTION_FILE):
         if not os.path.isfile(os.path.join(base_dir, referenced)):
             errors.append(f"Missing referenced file: {referenced}")
         if referenced not in text:
             errors.append(f"manifest.sii: {referenced} is not referenced")
+
+    icon_path = os.path.join(base_dir, mod_spec.ICON_FILE)
+    if os.path.isfile(icon_path):
+        with open(icon_path, "rb") as f:
+            errors.extend(icon_errors(f.read(), mod_spec.ICON_FILE))
 
     if text.count("{") != text.count("}"):
         errors.append("manifest.sii: unbalanced braces")
@@ -51,14 +141,17 @@ def check_engine_content(truck, hp, text):
     expected = mod_spec.render_engine(truck, hp)
     if normalized == expected:
         return []
+    for line in normalized.splitlines():
+        if line.lstrip().startswith("@include") and not line.startswith("@"):
+            return [f"{truck} eng_{hp}: @include must start at column 0"]
     if 'accessory_engine_data' not in normalized:
         return [f"{truck} eng_{hp}: missing accessory_engine_data"]
     if f"eng_{hp}.{truck}.engine" not in normalized:
         return [f"{truck} eng_{hp}: accessory name does not match truck folder"]
     if f"\ttorque: {mod_spec.torque_for(hp)}\n" not in normalized:
         return [f"{truck} eng_{hp}: wrong torque value"]
-    if '@include "sound.sui"' not in normalized:
-        return [f"{truck} eng_{hp}: missing sound.sui include"]
+    if '\n@include "sound.sui"\n' not in normalized:
+        return [f"{truck} eng_{hp}: missing sound.sui include at column 0"]
     return [f"{truck} eng_{hp}: content differs from the generator template"]
 
 
@@ -151,6 +244,16 @@ def validate_package(package_path, game, version):
                     errors.append(
                         f"{os.path.basename(package_path)}: manifest version does not match {version}"
                     )
+                for error in category_errors(
+                    manifest_text, os.path.basename(package_path)
+                ):
+                    errors.append(error)
+
+            if mod_spec.ICON_FILE in names:
+                for error in icon_errors(
+                    zipf.read(mod_spec.ICON_FILE), mod_spec.ICON_FILE
+                ):
+                    errors.append(f"{os.path.basename(package_path)}: {error}")
 
             engine_paths = {
                 n for n in names if n.startswith("def/vehicle/truck/") and "/engine/eng_" in n

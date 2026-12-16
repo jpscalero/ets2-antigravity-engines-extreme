@@ -59,7 +59,7 @@ accessory_engine_data : eng_30000.kenworth.w900.engine
 	torque: 144000
 	volume: 16.0
 	...
-	@include "sound.sui"
+@include "sound.sui"
 }
 }
 ```
@@ -69,7 +69,7 @@ Rules enforced by `scripts/validate.py`:
 - The folder must be the real internal truck name.
 - The unit name must be `eng_<hp>.<truck>.engine`.
 - `torque` must equal `int(hp * 4.8)`.
-- `@include "sound.sui"` must be present.
+- `@include "sound.sui"` must be present at column 0 (no tab or spaces before `@include`).
 - Braces must be balanced and the file must match the generator template.
 
 ## 🚛 Truck Compatibility

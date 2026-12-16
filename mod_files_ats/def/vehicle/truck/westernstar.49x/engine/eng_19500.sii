@@ -29,6 +29,6 @@ accessory_engine_data : eng_19500.westernstar.49x.engine
 	engine_brake: 2.0
 	resistance_torque: 250
 
-	@include "sound.sui"
+@include "sound.sui"
 }
 }

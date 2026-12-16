@@ -29,6 +29,6 @@ accessory_engine_data : eng_7850.iveco.stralis.engine
 	engine_brake: 2.0
 	resistance_torque: 250
 
-	@include "sound.sui"
+@include "sound.sui"
 }
 }

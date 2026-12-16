@@ -29,6 +29,6 @@ accessory_engine_data : eng_6050.westernstar.57x.engine
 	engine_brake: 2.0
 	resistance_torque: 250
 
-	@include "sound.sui"
+@include "sound.sui"
 }
 }

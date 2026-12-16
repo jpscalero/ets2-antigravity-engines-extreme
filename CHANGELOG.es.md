@@ -23,6 +23,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el p
 - Políticas de contribución y seguridad actualizadas para ETS2 + ATS.
 - Los archivos de motor usan LF en Git mediante `.gitattributes` para dar el mismo resultado en Windows y Linux.
 
+### Corregido
+- `@include "sound.sui"` ahora empieza en la columna 0 en todos los archivos de motor, como exige el analizador SII.
+- Categoría del manifiesto cambiada del valor inválido `engine` a `tuning_parts`.
+- Icono del mod sustituido por un JPG de 276x162 px (`mod_icon.jpg`), el formato que exige el Gestor de Mods.
+- El validador comprueba ahora las categorías del manifiesto, el formato y tamaño del icono y la posición de columna de `@include`.
+
 ## [1.1.0] - 2026-12-16
 ### Añadido
 - Soporte de American Truck Simulator: 599 motores para cada uno de los 19 camiones nativos de ATS (`mod_files_ats`).

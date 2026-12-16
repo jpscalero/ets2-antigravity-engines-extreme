@@ -4,8 +4,8 @@ mod_package : .package_data {
 	package_version: "1.1"
 	display_name: "Power Extreme Engines (ETS2 & ATS, 100-30,000 HP)"
 	author: "jpscalero"
-	category[]: "engine"
-	icon: "mod_icon.png"
+	category[]: "tuning_parts"
+	icon: "mod_icon.jpg"
 	description_file: "description.txt"
 }
 }

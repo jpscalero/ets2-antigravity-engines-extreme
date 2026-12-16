@@ -11,7 +11,7 @@ import re
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST_FILE = "manifest.sii"
 DESCRIPTION_FILE = "description.txt"
-ICON_FILE = "mod_icon.png"
+ICON_FILE = "mod_icon.jpg"
 
 # Engine catalog
 HP_START = 100
@@ -122,7 +122,7 @@ accessory_engine_data : eng_{hp}.{truck}.engine
 \tengine_brake: 2.0
 \tresistance_torque: 250
 
-\t@include "sound.sui"
+@include "sound.sui"
 }}
 }}
 """

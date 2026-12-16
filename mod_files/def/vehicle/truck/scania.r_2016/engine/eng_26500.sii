@@ -29,6 +29,6 @@ accessory_engine_data : eng_26500.scania.r_2016.engine
 	engine_brake: 2.0
 	resistance_torque: 250
 
-	@include "sound.sui"
+@include "sound.sui"
 }
 }

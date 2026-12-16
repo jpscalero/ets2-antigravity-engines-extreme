@@ -21,6 +21,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Release workflow now runs tests and validation before publishing and uses a package wildcard.
 - Contributing and security policies updated for ETS2 + ATS.
 
+### Fixed
+- `@include "sound.sui"` now starts at column 0 in every engine file, as the SII parser requires.
+- Mod manifest category changed from the invalid `engine` value to `tuning_parts`.
+- Mod icon replaced with a JPG of 276x162 px (`mod_icon.jpg`), the format required by the Mod Manager.
+- Validator now checks manifest categories, icon format and dimensions, and the `@include` column position.
+
 ## [1.1.0] - 2026-12-16
 ### Added
 - American Truck Simulator support: 599 engines for each of the 19 native ATS trucks (`mod_files_ats`).

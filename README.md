@@ -193,7 +193,7 @@ More details: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 ├── SECURITY.md / SECURITY.es.md
 ├── manifest.sii                 # Package version and metadata
 ├── description.txt              # In-game description (EN/ES)
-└── mod_icon.png
+└── mod_icon.jpg
 ```
 
 ---
