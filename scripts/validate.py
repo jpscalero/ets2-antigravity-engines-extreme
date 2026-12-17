@@ -452,6 +452,19 @@ def validate_package(package_path, game, version, base_dir=BASE_DIR):
                         f"{os.path.basename(package_path)}: missing {required}"
                     )
 
+            required_dirs = {
+                "def/",
+                "def/vehicle/",
+                "def/vehicle/truck/",
+            }
+            for truck in trucks:
+                required_dirs.add(f"def/vehicle/truck/{truck}/")
+                required_dirs.add(f"def/vehicle/truck/{truck}/engine/")
+            for missing_dir in sorted(required_dirs - names):
+                errors.append(
+                    f"{os.path.basename(package_path)}: missing directory entry {missing_dir}"
+                )
+
             if mod_spec.MANIFEST_FILE in names:
                 manifest_text = zipf.read(mod_spec.MANIFEST_FILE).decode("utf-8")
                 if f'package_version: "{version}"' not in manifest_text:
@@ -529,6 +542,7 @@ def validate_money_package(package_path, game, version, base_dir=BASE_DIR):
         "manifest.sii",
         "description.txt",
         "mod_icon.jpg",
+        "def/",
         mod_spec.MONEY_ECONOMY_REL_PATH,
         mod_spec.DAMAGE_REL_PATH,
     }
@@ -543,6 +557,8 @@ def validate_money_package(package_path, game, version, base_dir=BASE_DIR):
                 errors.append(f"{label}: missing {missing}")
             for extra in sorted(names - expected_names):
                 errors.append(f"{label}: unexpected {extra}")
+            if "def/" not in names:
+                errors.append(f"{label}: missing directory entry def/")
 
             if "manifest.sii" in names:
                 manifest_text = zipf.read("manifest.sii").decode("utf-8")

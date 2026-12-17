@@ -28,6 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Contributing and security policies updated for ETS2 + ATS.
 
 ### Fixed
+- Packages now include ZIP directory entries, so the game lists the new MegaPower engines in the truck configurator.
 - `@include "sound.sui"` now starts at column 0 in every engine file, as the SII parser requires.
 - Mod manifest category changed from the invalid `engine` value to `tuning_parts`.
 - Mod icon replaced with a JPG of 276x162 px (`mod_icon.jpg`), the format required by the Mod Manager.

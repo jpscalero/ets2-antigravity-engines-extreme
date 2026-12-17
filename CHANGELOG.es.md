@@ -30,6 +30,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el p
 - Los archivos de motor usan LF en Git mediante `.gitattributes` para dar el mismo resultado en Windows y Linux.
 
 ### Corregido
+- Los paquetes incluyen ahora entradas de directorio ZIP, para que el juego muestre los nuevos motores MegaPower en el configurador del camión.
 - `@include "sound.sui"` ahora empieza en la columna 0 en todos los archivos de motor, como exige el analizador SII.
 - Categoría del manifiesto cambiada del valor inválido `engine` a `tuning_parts`.
 - Icono del mod sustituido por un JPG de 276x162 px (`mod_icon.jpg`), el formato que exige el Gestor de Mods.

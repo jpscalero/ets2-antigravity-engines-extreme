@@ -19,6 +19,20 @@ ROOT_FILES = [mod_spec.MANIFEST_FILE, mod_spec.DESCRIPTION_FILE, mod_spec.ICON_F
 MONEY_ROOT_FILES = list(mod_spec.MONEY_ROOT_FILES)
 
 
+def write_directory_entries(zipf, source_path):
+    """Add explicit directory entries so the game lists new files in mods."""
+    dirs = set()
+    for root, subdirs, _files in os.walk(source_path):
+        for name in subdirs:
+            rel = os.path.relpath(os.path.join(root, name), source_path)
+            dirs.add(rel.replace(os.sep, "/"))
+    for rel in sorted(dirs):
+        info = zipfile.ZipInfo(rel + "/")
+        info.compress_type = zipfile.ZIP_STORED
+        info.external_attr = (0o40775 << 16) | 0x10
+        zipf.writestr(info, b"")
+
+
 def pack_mod(source_dir, mod_name, base_dir=BASE_DIR, output_dir=None):
     """Pack one source folder into a game-ready .scs archive."""
     output_dir = output_dir or base_dir
@@ -32,6 +46,7 @@ def pack_mod(source_dir, mod_name, base_dir=BASE_DIR, output_dir=None):
     logger.info(f"Packing {source_dir} into {mod_name}...")
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zipf:
+        write_directory_entries(zipf, source_path)
         for root, _dirs, files in os.walk(source_path):
             for file in files:
                 file_path = os.path.join(root, file)
@@ -67,6 +82,7 @@ def pack_money_mod(source_dir, mod_name, base_dir=BASE_DIR, output_dir=None):
     logger.info(f"Packing {source_dir} into {mod_name}...")
 
     with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zipf:
+        write_directory_entries(zipf, source_path)
         for root, _dirs, files in os.walk(source_path):
             for file in files:
                 file_path = os.path.join(root, file)

@@ -209,6 +209,10 @@ class TestPackaging(unittest.TestCase):
                 self.assertIn(
                     "def/vehicle/truck/kenworth.t680/engine/isx12.sii", names
                 )
+                self.assertIn(
+                    "def/vehicle/truck/kenworth.t680/engine/", names
+                )
+                self.assertIn("def/vehicle/truck/", names)
                 with zipfile.ZipFile(ats_pkg) as zipf:
                     stock_text = zipf.read(
                         "def/vehicle/truck/kenworth.t680/engine/isx12.sii"
@@ -366,6 +370,7 @@ class TestMoney(unittest.TestCase):
                             "manifest.sii",
                             "description.txt",
                             "mod_icon.jpg",
+                            "def/",
                             "def/economy_data.sii",
                             "def/damage_data.sii",
                         },
