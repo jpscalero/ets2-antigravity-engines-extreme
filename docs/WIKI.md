@@ -34,6 +34,7 @@ Other engine values:
 | `engine_brake` | `2.0` |
 | `resistance_torque` | `250` |
 | `price` | `2` |
+| `unlock` | `0` (available from level 1) |
 | `icon` | `engine_01` |
 | Sound | `@include "sound.sui"` (the truck's own sound set) |
 
@@ -69,6 +70,7 @@ Rules enforced by `scripts/validate.py`:
 - The folder must be the real internal truck name.
 - The unit name must be `eng_<hp>.<truck>.engine`.
 - `torque` must equal `int(hp * 4.8)`.
+- `unlock` must be `0` so every engine is available from level 1.
 - `@include "sound.sui"` must be present at column 0 (no tab or spaces before `@include`).
 - Braces must be balanced and the file must match the generator template.
 

@@ -37,6 +37,7 @@ class TestSpec(unittest.TestCase):
             "accessory_engine_data : eng_30000.kenworth.w900.engine", text
         )
         self.assertIn("torque: 144000", text)
+        self.assertIn("\tunlock: 0\n", text)
         self.assertIn('\n@include "sound.sui"\n', text)
         for line in text.splitlines():
             if line.lstrip().startswith("@include"):

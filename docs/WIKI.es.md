@@ -34,6 +34,7 @@ Otros valores del motor:
 | `engine_brake` | `2.0` |
 | `resistance_torque` | `250` |
 | `price` | `2` |
+| `unlock` | `0` (disponible desde el nivel 1) |
 | `icon` | `engine_01` |
 | Sonido | `@include "sound.sui"` (sonido original del camión) |
 
@@ -69,6 +70,7 @@ Reglas que comprueba `scripts/validate.py`:
 - La carpeta debe ser el nombre interno real del camión.
 - La unidad debe llamarse `eng_<hp>.<truck>.engine`.
 - `torque` debe ser igual a `int(hp * 4.8)`.
+- `unlock` debe ser `0` para que todos los motores estén disponibles desde el nivel 1.
 - Debe incluir `@include "sound.sui"` en la columna 0 (sin tabulador ni espacios antes de `@include`).
 - Las llaves deben estar equilibradas y el archivo debe coincidir con la plantilla del generador.
 
