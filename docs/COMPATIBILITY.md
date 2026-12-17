@@ -39,7 +39,7 @@ Package: `Power_Extreme_Engines_ETS2_v1.1.scs` (15,574 engine files).
 
 ## American Truck Simulator — 19 trucks
 
-Package: `Power_Extreme_Engines_ATS_v1.1.scs` (11,381 engine files).
+Package: `Power_Extreme_Engines_ATS_v1.1.scs` (11,381 MegaPower engine files + 177 stock engine overrides).
 
 | Brand | Truck | Internal folder | Engine folder |
 | --- | --- | --- | --- |
@@ -65,6 +65,7 @@ Package: `Power_Extreme_Engines_ATS_v1.1.scs` (11,381 engine files).
 
 ## Notes
 
+- **All ATS engines from level 1:** the ATS package also includes the 177 stock engine files of the 19 ATS trucks, copied from ATS 1.62.2.2 with `unlock: 0` and no other changes. Every stock engine in the truck configurator is available from level 1. Stock ETS2 engines are not changed.
 - **Internal names matter:** the game loads an engine only when its accessory name (`eng_<hp>.<truck>.engine`) and folder match the truck's real internal name. Do not rename folders manually; edit `scripts/mod_spec.py` and run the generator.
 - **Modded trucks are not supported.** Third-party truck mods use other internal names.
 - **Electric trucks** (`daf.xf_electric`, `renault.etech_t`, `volvo.vnr_e`) are included for completeness. They belong to Quick Jobs in the base game.

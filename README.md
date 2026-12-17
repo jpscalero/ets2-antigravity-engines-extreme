@@ -21,7 +21,7 @@ The same repository includes the companion mod **Power Extreme Money x44.8**, wh
 | Game | Package | Trucks | Engines | Install folder |
 | --- | --- | ---: | ---: | --- |
 | Euro Truck Simulator 2 | `Power_Extreme_Engines_ETS2_v1.1.scs` | 26 | 15,574 | `Documents/Euro Truck Simulator 2/mod` |
-| American Truck Simulator | `Power_Extreme_Engines_ATS_v1.1.scs` | 19 | 11,381 | `Documents/American Truck Simulator/mod` |
+| American Truck Simulator | `Power_Extreme_Engines_ATS_v1.1.scs` | 19 | 11,381 + 177 stock | `Documents/American Truck Simulator/mod` |
 
 Download the packages from the [latest release](https://github.com/jpscalero/power-extreme-engines/releases) or build them with the scripts.
 
@@ -39,12 +39,13 @@ It multiplies by 44.8 the fixed revenue and all income coefficients for Freight 
 ## ✨ Features
 
 - **Massive catalog:** 599 engines (100 HP to 30,000 HP, step 50 HP) for every supported truck.
+- **All engines from level 1:** every MegaPower engine uses `unlock: 0`. The ATS package also overrides the 177 stock truck engines with `unlock: 0`, so the full engine list is available from level 1.
 - **Stable torque curve:** custom `torque_curve` that limits power at very low RPM to reduce launch jumps and wheel spin.
 - **Correct internal names:** every engine accessory uses the real internal truck name (`eng_<hp>.<truck>.engine`).
 - **Original sounds:** every engine includes the truck's own `sound.sui`.
 - **Two games, two packages:** ETS2 and ATS use separate source folders and `.scs` files.
 - **Money x44.8 companion mod:** multiplies all job income by 44.8 with the native economy file and only five changed values.
-- **Automated quality checks:** shared spec, generator, packer, validator, 25 unit tests and GitHub Actions CI.
+- **Automated quality checks:** shared spec, generator, packer, validator, 27 unit tests and GitHub Actions CI.
 
 ### Technical summary
 
@@ -129,7 +130,7 @@ See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for the full table with engin
    - **ATS:** `Documents/American Truck Simulator/mod`
 3. Start the game and open **Mod Manager**.
 4. Activate the mod and confirm the changes.
-5. Buy or upgrade a truck and select any **MegaPower** engine in the engine list.
+5. Buy or upgrade a truck and select any engine in the list (MegaPower or stock). All are available from level 1.
 
 More details and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
 

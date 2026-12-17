@@ -74,6 +74,9 @@ Rules enforced by `scripts/validate.py`:
 - `@include "sound.sui"` must be present at column 0 (no tab or spaces before `@include`).
 - Braces must be balanced and the file must match the generator template.
 
+### Stock engine overrides (ATS)
+The ATS source tree also includes the 177 stock engine files of the 19 ATS trucks. They come from ATS 1.62.2.2 and only change `unlock` to `0`; names, prices, torque, sounds and curves stay the same. The validator checks that each stock override has `unlock: 0` in the source tree and in the package. ETS2 stock engine files are not changed.
+
 ## 🚛 Truck Compatibility
 Each engine file goes into the truck's own `def/vehicle/truck/<truck>/engine/` folder and uses the truck's original `sound.sui`.
 

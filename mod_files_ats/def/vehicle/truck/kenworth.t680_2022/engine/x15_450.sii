@@ -1,0 +1,48 @@
+SiiNunit
+{
+accessory_engine_data : x15_450.kenworth.t680_2022.engine
+{
+	name: "@@engine_cummins_x15_efficiency_450@@"
+	price: 43230
+	unlock: 0
+	info[]: "450 @@hp@@ (336@@kw@@)"
+	info[]: "1@@dg@@750 @@lb_ft@@ (2373@@nm@@)"
+	info[]: "900 @@rpm@@"
+
+	icon: "engine_cummins_x15_efficiency"
+	part_type: factory
+
+	torque: 2373
+	volume: 14.9
+
+	torque_curve[]: (0, 0.0)
+	torque_curve[]: (500, 0.49)
+	torque_curve[]: (800, 0.82)
+	torque_curve[]: (950, 1)
+	torque_curve[]: (1325, 1)
+	torque_curve[]: (1400, 0.97)
+	torque_curve[]: (1600, 0.84)
+	torque_curve[]: (2400, 0)
+
+	rpm_idle: 650
+	rpm_limit: 1700
+	rpm_range_low_gear: (800, 1500)
+	rpm_range_high_gear: (1000, 1400)
+	rpm_range_power: (1250, 1650)
+
+	engine_brake: 2.0
+	engine_brake_downshift: 1
+	engine_brake_positions: 3
+
+	overrides[]: "/def/vehicle/truck/kenworth.t680_2022/accessory/badge/cummins.sii"
+	suitable_for[]: "dc_163_4x2.kenworth.t680_2022.chassis"
+	suitable_for[]: "dc_185_6x4.kenworth.t680_2022.chassis"
+	suitable_for[]: "52_206_6x4.kenworth.t680_2022.chassis"
+	suitable_for[]: "76_230_6x4.kenworth.t680_2022.chassis"
+
+@include "sound.sui"
+
+// 2024 Cummins X15 Efficiency 450
+// https://www.cummins.com/engines/x15-efficiency-series-2024
+}
+}

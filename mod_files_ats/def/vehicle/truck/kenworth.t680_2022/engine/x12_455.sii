@@ -1,0 +1,43 @@
+SiiNunit
+{
+accessory_engine_data : x12_455.kenworth.t680_2022.engine
+{
+	name: "@@engine_cummins_x12_efficiency_455@@"
+	price: 43230
+	unlock: 0
+	info[]: "455 @@hp@@ (339@@kw@@)"
+	info[]: "1@@dg@@700 @@lb_ft@@ (2305@@nm@@)"
+	info[]: "1@@dg@@000 @@rpm@@"
+
+	icon: "engine_cummins_isx12"
+	part_type: factory
+
+	torque: 2305
+	volume: 11.9
+
+	torque_curve[]: (0, 0.0)
+	torque_curve[]: (500, 0.53)
+	torque_curve[]: (1000, 1)
+	torque_curve[]: (1400, 1)
+	torque_curve[]: (1500, 0.94)
+	torque_curve[]: (1900, 0.74)
+	torque_curve[]: (2400, 0)
+
+	rpm_idle: 650
+	rpm_limit: 1800
+	rpm_range_low_gear: (850, 1600)
+	rpm_range_high_gear: (1000, 1400)
+	rpm_range_power: (1300, 1800)
+
+	engine_brake: 2.0
+	engine_brake_downshift: 1
+	engine_brake_positions: 3
+
+	overrides[]: "/def/vehicle/truck/kenworth.t680_2022/accessory/badge/cummins.sii"
+
+@include "sound.sui"
+
+// 2024 Cummins X12 Efficiency 455
+// https://www.cummins.com/engines/x12-2024?v=4636
+}
+}

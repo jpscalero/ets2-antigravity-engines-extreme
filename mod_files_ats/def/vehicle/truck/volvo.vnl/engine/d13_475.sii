@@ -1,0 +1,39 @@
+SiiNunit
+{
+accessory_engine_data : d13_475.volvo.vnl.engine
+{
+	name: "@@engine_volvo_d13_475@@"
+	price: 43810
+	unlock: 0
+	info[]: "475 @@hp@@ (354@@kw@@)"
+	info[]: "1@@dg@@650 @@lb_ft@@ (2237@@nm@@)"
+	info[]: "1@@dg@@050 @@rpm@@"
+
+	icon: "engine_volvo_d13"
+
+	torque: 2237
+	volume: 12.8
+
+	torque_curve[]: (0, 0.0)
+	torque_curve[]: (500, 0.5)
+	torque_curve[]: (800, 0.73)
+	torque_curve[]: (1000, 1)
+	torque_curve[]: (1500, 1)
+	torque_curve[]: (1800, 0.85)
+	torque_curve[]: (1900, 0.76)
+	torque_curve[]: (2100, 0.5)
+	torque_curve[]: (2400, 0)
+
+	rpm_idle: 600
+	rpm_limit: 2100
+	rpm_range_low_gear: (750, 1500)
+	rpm_range_high_gear: (1000, 1400)
+	rpm_range_power: (1350, 1850)
+
+	engine_brake: 2.0
+	engine_brake_downshift: 0
+	engine_brake_positions: 3
+
+@include "sound.sui"
+}
+}

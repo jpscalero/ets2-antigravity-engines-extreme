@@ -8,6 +8,8 @@ Features:
 - Compatible with all native ETS2 and ATS trucks.
 - Engine sounds use the truck's original sound set.
 - Precise internal naming for mod conflict avoidance.
+- All MegaPower engines available from level 1.
+- ATS package also unlocks the 177 stock truck engines from level 1.
 - Separate packages for ETS2 and ATS.
 
 Developed by jpscalero.
@@ -22,6 +24,8 @@ Caracteristicas:
 - Compatible con todos los camiones nativos de ETS2 y ATS.
 - Los motores usan el sonido original de cada camion.
 - Nomenclatura interna precisa para evitar conflictos con otros mods.
+- Todos los motores MegaPower disponibles desde el nivel 1.
+- El paquete de ATS tambien desbloquea los 177 motores de serie desde el nivel 1.
 - Paquetes separados para ETS2 y ATS.
 
 Desarrollado por jpscalero.

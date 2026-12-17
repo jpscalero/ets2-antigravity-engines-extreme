@@ -1,0 +1,40 @@
+SiiNunit
+{
+accessory_engine_data : c15_435.peterbilt.389.engine
+{
+	name: "@@engine_caterpillar_c15_435@@"
+	price: 42930
+	unlock: 0
+	info[]: "435 @@hp@@ (325@@kw@@)"
+	info[]: "1@@dg@@650 @@lb_ft@@ (2237@@nm@@)"
+	info[]: "1@@dg@@200 @@rpm@@"
+
+	icon: "engine_cat_c15"
+
+	torque: 2237
+	volume: 15.2
+
+	torque_curve[]: (0, 0.0)
+	torque_curve[]: (500, 0.5)
+	torque_curve[]: (1000, 1)
+	torque_curve[]: (1400, 1)
+	torque_curve[]: (1500, 0.95)
+	torque_curve[]: (2100, 0.67)
+	torque_curve[]: (2400, 0)
+
+	rpm_idle: 650
+	rpm_limit: 2100
+	rpm_range_low_gear: (800, 1500)
+	rpm_range_high_gear: (1000, 1400)
+	rpm_range_power: (1500, 2000)
+
+	engine_brake: 2.0
+	engine_brake_downshift: 0
+	engine_brake_positions: 3
+
+@include "sound.sui"
+
+// 2007 CAT C-15 435 (real power 450)
+// http://www.performancediesels.co.nz/vdb/document/6
+}
+}

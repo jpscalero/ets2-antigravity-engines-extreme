@@ -9,6 +9,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el p
 ## [Unreleased]
 
 ### Añadido
+- Motores de serie de ATS desbloqueados: los 177 archivos de motor de serie de los 19 camiones de ATS se incluyen con `unlock: 0` (extraídos de ATS 1.62.2.2), así que todos los motores del configurador de ATS están disponibles desde el nivel 1. Los motores de serie de ETS2 no cambian.
 - Mod complementario Power Extreme Money x44.8 para ETS2 y ATS: multiplica por 44.8 las ganancias de los trabajos con el archivo de economía nativo y solo cinco valores cambiados.
 - Daño desactivado: el camión, el remolque y la carga ya no reciben daño (coeficientes de daño a cero en `def/damage_data.sii`) en los paquetes de motores y de Money x44.8.
 - Herramientas de Money x44.8: `scripts/money_generator.py`, plantillas originales en `money_templates/`, metadatos en `money_mod/`, soporte en empaquetador y validador, y paquetes `Power_Extreme_Money_x44.8_ETS2_v1.1.scs` y `Power_Extreme_Money_x44.8_ATS_v1.1.scs`.

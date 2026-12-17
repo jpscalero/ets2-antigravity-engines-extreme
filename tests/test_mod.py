@@ -70,6 +70,40 @@ class TestRepository(unittest.TestCase):
             self.assertEqual(stats["trucks"], len(mod_spec.GAMES[game]["trucks"]))
             self.assertEqual(stats["engines"], 599 * stats["trucks"])
 
+    def test_stock_overrides_valid(self):
+        for game in mod_spec.GAMES:
+            errors, stats = validate.validate_source(REPO_ROOT, game)
+            self.assertEqual(errors, [], f"{game} validation failed")
+            if game == "ats":
+                self.assertEqual(stats["stock_engines"], 177)
+            else:
+                self.assertEqual(stats["stock_engines"], 0)
+            for rel_path in validate.stock_override_rel_paths(REPO_ROOT, game):
+                source_dir = mod_spec.GAMES[game]["source_dir"]
+                path = os.path.join(REPO_ROOT, source_dir, *rel_path.split("/"))
+                with open(path, encoding="utf-8") as f:
+                    engine_text = f.read()
+                self.assertIn("\n\tunlock: 0\n", engine_text, rel_path)
+                self.assertNotRegex(engine_text, r"(?m)^\s*unlock:\s*[1-9]")
+
+    def test_detects_locked_stock_override(self):
+        path = os.path.join(
+            REPO_ROOT,
+            "mod_files_ats",
+            "def",
+            "vehicle",
+            "truck",
+            "kenworth.t680",
+            "engine",
+            "isx12.sii",
+        )
+        with open(path, encoding="utf-8") as f:
+            engine_text = f.read()
+        tampered = engine_text.replace("unlock: 0", "unlock: 4", 1)
+        errors = validate.check_stock_override_content("kenworth.t680", "isx12.sii", tampered)
+        self.assertTrue(errors)
+        self.assertTrue(any("unlock must be 0" in error for error in errors))
+
     def test_docs_list_all_trucks(self):
         docs = (
             "README.md",
@@ -147,6 +181,10 @@ class TestPackaging(unittest.TestCase):
                 self.assertEqual(errors, [], f"{game} package validation failed")
                 expected = 599 * len(mod_spec.GAMES[game]["trucks"])
                 self.assertEqual(stats["engines"], expected)
+                self.assertEqual(
+                    stats["stock_engines"],
+                    len(validate.stock_override_rel_paths(REPO_ROOT, game)),
+                )
 
     def test_package_contents(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -168,6 +206,14 @@ class TestPackaging(unittest.TestCase):
                     "def/vehicle/truck/freightliner.cascadia2019/engine/eng_100.sii",
                     names,
                 )
+                self.assertIn(
+                    "def/vehicle/truck/kenworth.t680/engine/isx12.sii", names
+                )
+                with zipfile.ZipFile(ats_pkg) as zipf:
+                    stock_text = zipf.read(
+                        "def/vehicle/truck/kenworth.t680/engine/isx12.sii"
+                    ).decode("utf-8")
+                self.assertIn("unlock: 0", stock_text)
                 self.assertFalse(any("/daf." in n for n in names))
 
 

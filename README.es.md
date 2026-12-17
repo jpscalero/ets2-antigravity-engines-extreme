@@ -21,7 +21,7 @@ El mismo repositorio incluye el mod complementario **Power Extreme Money x44.8**
 | Juego | Paquete | Camiones | Motores | Carpeta de instalación |
 | --- | --- | ---: | ---: | --- |
 | Euro Truck Simulator 2 | `Power_Extreme_Engines_ETS2_v1.1.scs` | 26 | 15.574 | `Documents/Euro Truck Simulator 2/mod` |
-| American Truck Simulator | `Power_Extreme_Engines_ATS_v1.1.scs` | 19 | 11.381 | `Documents/American Truck Simulator/mod` |
+| American Truck Simulator | `Power_Extreme_Engines_ATS_v1.1.scs` | 19 | 11.381 + 177 de serie | `Documents/American Truck Simulator/mod` |
 
 Descarga los paquetes en la [última release](https://github.com/jpscalero/power-extreme-engines/releases) o créalos con los scripts.
 
@@ -39,12 +39,13 @@ Multiplica por 44.8 la parte fija y todos los coeficientes de ingreso del Mercad
 ## ✨ Características
 
 - **Catálogo masivo:** 599 motores (de 100 HP a 30.000 HP, paso de 50 HP) para cada camión compatible.
+- **Todos los motores desde el nivel 1:** cada motor MegaPower usa `unlock: 0`. El paquete de ATS también sustituye los 177 motores de serie de los camiones con `unlock: 0`, así que toda la lista de motores está disponible desde el nivel 1.
 - **Curva de par estable:** `torque_curve` personalizada que limita la potencia a muy bajas RPM para reducir saltos de salida y patinaje.
 - **Nombres internos correctos:** cada motor usa el nombre interno real del camión (`eng_<hp>.<truck>.engine`).
 - **Sonidos originales:** cada motor incluye el `sound.sui` del propio camión.
 - **Dos juegos, dos paquetes:** ETS2 y ATS usan carpetas de origen y archivos `.scs` separados.
 - **Mod complementario Money x44.8:** multiplica por 44.8 todas las ganancias de los trabajos con el archivo de economía nativo y solo cinco valores cambiados.
-- **Controles automáticos:** especificación compartida, generador, empaquetador, validador, 25 pruebas unitarias y CI con GitHub Actions.
+- **Controles automáticos:** especificación compartida, generador, empaquetador, validador, 27 pruebas unitarias y CI con GitHub Actions.
 
 ### Resumen técnico
 
@@ -129,7 +130,7 @@ Consulta [docs/COMPATIBILITY.es.md](docs/COMPATIBILITY.es.md) para la tabla comp
    - **ATS:** `Documents/American Truck Simulator/mod`
 3. Inicia el juego y abre el **Gestor de Mods**.
 4. Activa el mod y confirma los cambios.
-5. Compra o mejora un camión y elige cualquier motor **MegaPower** en la lista de motores.
+5. Compra o mejora un camión y elige cualquier motor de la lista (MegaPower o de serie). Todos están disponibles desde el nivel 1.
 
 Más detalles y solución de problemas: [docs/INSTALL.es.md](docs/INSTALL.es.md).
 

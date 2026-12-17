@@ -1,0 +1,44 @@
+SiiNunit
+{
+accessory_engine_data : c15_550.kenworth.w900.engine
+{
+	name: "@@engine_caterpillar_c15_550@@"
+	price: 49970
+	unlock: 0
+	info[]: "550 @@hp@@ (410@@kw@@)"
+	info[]: "1@@dg@@850 @@lb_ft@@ (2508@@nm@@)"
+	info[]: "1@@dg@@200 @@rpm@@"
+
+	icon: "engine_cat_c15"
+
+	torque: 2508
+	volume: 15.2
+
+	torque_curve[]: (0, 0.0)
+	torque_curve[]: (500, 0.5)
+	torque_curve[]: (1000, 1)
+	torque_curve[]: (1500, 1)
+	torque_curve[]: (1700, 0.92)
+	torque_curve[]: (2100, 0.74)
+	torque_curve[]: (2400, 0)
+
+	rpm_idle: 650
+	rpm_limit: 2100
+	rpm_range_low_gear: (800, 1500)
+	rpm_range_high_gear: (1000, 1400)
+	rpm_range_power: (1550, 2100)
+
+	engine_brake: 2.0
+	engine_brake_downshift: 0
+	engine_brake_positions: 3
+
+	adblue_consumption: 0.0
+
+	overrides[]: "/def/vehicle/truck/kenworth.w900/accessory/badge/none.sii"
+
+@include "sound.sui"
+
+// 2007 CAT C-15 550
+// http://www.performancediesels.co.nz/vdb/document/6
+}
+}

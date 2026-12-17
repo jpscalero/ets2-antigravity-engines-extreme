@@ -39,7 +39,7 @@ Paquete: `Power_Extreme_Engines_ETS2_v1.1.scs` (15.574 archivos de motor).
 
 ## American Truck Simulator — 19 camiones
 
-Paquete: `Power_Extreme_Engines_ATS_v1.1.scs` (11.381 archivos de motor).
+Paquete: `Power_Extreme_Engines_ATS_v1.1.scs` (11.381 motores MegaPower + 177 motores de serie sustituidos).
 
 | Marca | Camión | Carpeta interna | Carpeta de motores |
 | --- | --- | --- | --- |
@@ -65,6 +65,7 @@ Paquete: `Power_Extreme_Engines_ATS_v1.1.scs` (11.381 archivos de motor).
 
 ## Notas
 
+- **Todos los motores de ATS desde el nivel 1:** el paquete de ATS incluye también los 177 archivos de motor de serie de los 19 camiones de ATS, copiados de ATS 1.62.2.2 con `unlock: 0` y sin otros cambios. Todos los motores de serie del configurador están disponibles desde el nivel 1. Los motores de serie de ETS2 no se cambian.
 - **Los nombres internos importan:** el juego carga un motor solo si el nombre del accesorio (`eng_<hp>.<truck>.engine`) y la carpeta coinciden con el nombre interno real del camión. No renombres carpetas a mano; edita `scripts/mod_spec.py` y ejecuta el generador.
 - **Camiones moddeados:** no son compatibles. Los camiones de terceros usan otros nombres internos.
 - **Camiones eléctricos:** `daf.xf_electric`, `renault.etech_t` y `volvo.vnr_e` están incluidos por completitud. En el juego base pertenecen a Quick Jobs.

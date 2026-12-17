@@ -1,0 +1,44 @@
+SiiNunit
+{
+accessory_engine_data : dd15_505.westernstar.5700xe.engine
+{
+	name: "@@engine_detroit_dd15_505@@"
+	price: 46450
+	unlock: 0
+	info[]: "505 @@hp@@ (377@@kw@@)"
+	info[]: "1@@dg@@650 @@lb_ft@@ (2237@@nm@@)"
+	info[]: "975 @@rpm@@"
+	icon: "engine_detroit_dd15"
+	part_type: factory
+
+	torque: 2237
+	volume: 14.8
+
+	torque_curve[]: (0, 0.0)
+	torque_curve[]: (440, 0.5)
+	torque_curve[]: (700, 0.77)
+	torque_curve[]: (975, 1.0)
+	torque_curve[]: (1475, 1.0)
+	torque_curve[]: (1625, 0.99)
+	torque_curve[]: (1800, 0.71)
+	torque_curve[]: (2400, 0.0)
+
+	rpm_idle: 650
+	rpm_limit: 1900
+	rpm_range_low_gear: (800, 1500)
+	rpm_range_high_gear: (975, 1370)
+	rpm_range_power: (1300, 1750)
+	rpm_range_engine_brake: (1800, 2300)
+
+	engine_brake: 2.0
+	engine_brake_downshift: 1
+	engine_brake_positions: 3
+
+@include "sound.sui"
+
+	overrides[]: "/def/vehicle/truck/westernstar.5700xe/accessory/badge/detroit.sii"
+
+# 2017 Detroit DD15 505/1650
+# https://demanddetroit.com/engines/dd15/
+}
+}

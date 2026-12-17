@@ -74,6 +74,9 @@ Reglas que comprueba `scripts/validate.py`:
 - Debe incluir `@include "sound.sui"` en la columna 0 (sin tabulador ni espacios antes de `@include`).
 - Las llaves deben estar equilibradas y el archivo debe coincidir con la plantilla del generador.
 
+### Motores de serie (ATS)
+El árbol de fuentes de ATS incluye también los 177 archivos de motor de serie de los 19 camiones de ATS. Vienen de ATS 1.62.2.2 y solo cambian `unlock` a `0`; el nombre, el precio, el par, el sonido y las curvas no cambian. El validador comprueba que cada motor de serie tiene `unlock: 0` en las fuentes y en el paquete. Los motores de serie de ETS2 no se cambian.
+
 ## 🚛 Compatibilidad de camiones
 Cada motor va en la carpeta `def/vehicle/truck/<truck>/engine/` del camión y usa su `sound.sui` original.
 

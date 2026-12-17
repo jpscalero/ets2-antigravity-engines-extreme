@@ -310,6 +310,42 @@ def check_engine_content(truck, hp, text):
     return [f"{truck} eng_{hp}: content differs from the generator template"]
 
 
+def check_stock_override_content(truck, file_name, text):
+    """Check that a stock engine override only unlocks the engine. Return errors."""
+    errors = []
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    label = f"{truck} {file_name}"
+    if "accessory_engine_data" not in normalized:
+        errors.append(f"{label}: missing accessory_engine_data")
+    if f".{truck}.engine" not in normalized:
+        errors.append(f"{label}: accessory name does not match truck folder")
+    unlocks = re.findall(r"(?m)^\s*unlock:\s*(\d+)\s*$", normalized)
+    if not unlocks:
+        errors.append(f"{label}: missing unlock")
+    elif any(value != "0" for value in unlocks):
+        errors.append(f"{label}: unlock must be 0")
+    if normalized.count("{") != normalized.count("}"):
+        errors.append(f"{label}: unbalanced braces")
+    return errors
+
+
+def stock_override_rel_paths(base_dir, game):
+    """Return the archive paths of every stock engine override in a source tree."""
+    trucks = mod_spec.GAMES[game]["trucks"]
+    source_dir = mod_spec.GAMES[game]["source_dir"]
+    engine_names = {f"eng_{hp}.sii" for hp in mod_spec.horsepowers()}
+    truck_root = os.path.join(base_dir, source_dir, "def", "vehicle", "truck")
+    paths = set()
+    for truck in trucks:
+        engine_dir = os.path.join(truck_root, truck, "engine")
+        if not os.path.isdir(engine_dir):
+            continue
+        for name in os.listdir(engine_dir):
+            if name.endswith(".sii") and name not in engine_names:
+                paths.add(f"def/vehicle/truck/{truck}/engine/{name}")
+    return paths
+
+
 def validate_source(base_dir, game):
     """Validate one game's source tree. Return (errors, stats)."""
     errors = []
@@ -319,11 +355,13 @@ def validate_source(base_dir, game):
     expected_hps = mod_spec.horsepowers()
     expected_names = {f"eng_{hp}.sii" for hp in expected_hps}
     engine_count = 0
+    stock_count = 0
 
     if not os.path.isdir(truck_root):
         return [f"{game}: missing folder {source_dir}/def/vehicle/truck"], {
             "trucks": 0,
             "engines": 0,
+            "stock_engines": 0,
         }
 
     on_disk = sorted(
@@ -348,7 +386,15 @@ def validate_source(base_dir, game):
         for missing in sorted(expected_names - files):
             errors.append(f"{game}: {truck}: missing {missing}")
         for extra in sorted(files - expected_names):
-            errors.append(f"{game}: {truck}: unexpected file {extra}")
+            if not extra.endswith(".sii"):
+                errors.append(f"{game}: {truck}: unexpected file {extra}")
+                continue
+            path = os.path.join(engine_dir, extra)
+            with open(path, encoding="utf-8", newline="") as f:
+                text = f.read()
+            stock_count += 1
+            for error in check_stock_override_content(truck, extra, text):
+                errors.append(f"{game}: {error}")
 
         for hp in expected_hps:
             file_name = f"eng_{hp}.sii"
@@ -365,11 +411,15 @@ def validate_source(base_dir, game):
     if not os.path.isfile(damage_path):
         errors.append(f"{game}: missing {source_dir}/{mod_spec.DAMAGE_REL_PATH}")
 
-    stats = {"trucks": len(trucks), "engines": engine_count}
+    stats = {
+        "trucks": len(trucks),
+        "engines": engine_count,
+        "stock_engines": stock_count,
+    }
     return errors, stats
 
 
-def validate_package(package_path, game, version):
+def validate_package(package_path, game, version, base_dir=BASE_DIR):
     """Validate one built .scs archive. Return (errors, stats)."""
     errors = []
     trucks = mod_spec.GAMES[game]["trucks"]
@@ -378,16 +428,21 @@ def validate_package(package_path, game, version):
         for truck in trucks
         for hp in mod_spec.horsepowers()
     }
+    stock_expected = stock_override_rel_paths(base_dir, game)
 
     if not os.path.isfile(package_path):
-        return [f"Missing package: {os.path.basename(package_path)}"], {"engines": 0}
+        return [f"Missing package: {os.path.basename(package_path)}"], {
+            "engines": 0,
+            "stock_engines": 0,
+        }
 
     try:
         with zipfile.ZipFile(package_path) as zipf:
             bad = zipf.testzip()
             if bad is not None:
                 return [f"{os.path.basename(package_path)}: corrupt entry {bad}"], {
-                    "engines": 0
+                    "engines": 0,
+                    "stock_engines": 0,
                 }
             names = set(zipf.namelist())
 
@@ -429,16 +484,38 @@ def validate_package(package_path, game, version):
                 for error in check_engine_content(truck, hp, text):
                     errors.append(f"{os.path.basename(package_path)}: {error}")
 
+            stock_paths = {
+                n
+                for n in names
+                if n.startswith("def/vehicle/truck/")
+                and "/engine/" in n
+                and n.endswith(".sii")
+            }
+            for missing in sorted(stock_expected - stock_paths)[:10]:
+                errors.append(f"{os.path.basename(package_path)}: missing {missing}")
+            for extra in sorted(stock_paths - stock_expected - expected_paths)[:10]:
+                errors.append(f"{os.path.basename(package_path)}: unexpected {extra}")
+            for rel_path in sorted(stock_paths & stock_expected):
+                truck = rel_path.split("/")[3]
+                file_name = rel_path.rsplit("/", 1)[1]
+                text = zipf.read(rel_path).decode("utf-8")
+                for error in check_stock_override_content(truck, file_name, text):
+                    errors.append(f"{os.path.basename(package_path)}: {error}")
+
             if mod_spec.DAMAGE_REL_PATH not in names:
                 errors.append(
                     f"{os.path.basename(package_path)}: missing {mod_spec.DAMAGE_REL_PATH}"
                 )
     except zipfile.BadZipFile:
         return [f"{os.path.basename(package_path)}: not a valid zip archive"], {
-            "engines": 0
+            "engines": 0,
+            "stock_engines": 0,
         }
 
-    return errors, {"engines": len(expected_paths)}
+    return errors, {
+        "engines": len(expected_paths),
+        "stock_engines": len(stock_expected),
+    }
 
 
 def validate_money_package(package_path, game, version, base_dir=BASE_DIR):
@@ -538,9 +615,12 @@ def validate_all(base_dir=BASE_DIR, games=None, packages=False):
                 package_path = os.path.join(
                     base_dir, mod_spec.mod_filename(game, version)
                 )
-                pkg_errors, pkg_stats = validate_package(package_path, game, version)
+                pkg_errors, pkg_stats = validate_package(
+                    package_path, game, version, base_dir
+                )
                 errors.extend(pkg_errors)
                 stats[game]["package_engines"] = pkg_stats["engines"]
+                stats[game]["package_stock_engines"] = pkg_stats["stock_engines"]
             for game in mod_spec.MONEY_GAMES:
                 if game not in games:
                     continue
@@ -588,8 +668,10 @@ def main():
         print(
             f"[{mod_spec.GAMES[game]['short']}] version={version} "
             f"trucks={game_stats.get('trucks', 0)} engines={game_stats.get('engines', 0)}"
+            f" stock_engines={game_stats.get('stock_engines', 0)}"
             + (
                 f" package_engines={game_stats.get('package_engines', 0)}"
+                f" package_stock_engines={game_stats.get('package_stock_engines', 0)}"
                 if args.packages
                 else ""
             )

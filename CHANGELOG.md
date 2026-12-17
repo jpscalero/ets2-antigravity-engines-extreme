@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- ATS stock engines unlocked: all 177 stock engine files of the 19 ATS trucks are included with `unlock: 0` (extracted from ATS 1.62.2.2), so every engine in the ATS truck configurator is available from level 1. ETS2 stock engines are unchanged.
 - Power Extreme Money x44.8 companion mod for ETS2 and ATS: multiplies job income by 44.8 with the native economy file and only five changed values.
 - Damage disabled: truck, trailer and cargo no longer take damage (zero damage coefficients in `def/damage_data.sii`) in both the engines and Money x44.8 packages.
 - Money x44.8 tooling: `scripts/money_generator.py`, stock templates in `money_templates/`, metadata in `money_mod/`, packer and validator support, package files `Power_Extreme_Money_x44.8_ETS2_v1.1.scs` and `Power_Extreme_Money_x44.8_ATS_v1.1.scs`.
